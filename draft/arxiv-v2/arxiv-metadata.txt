@@ -1,0 +1,35 @@
+arXiv metadata for replacing arXiv:2609.25303
+==============================================
+
+TITLE
+LLM-Compiled Wiki vs. Vector RAG for Classroom Question Answering
+
+AUTHORS
+Brian Wright
+
+ABSTRACT FOR THE ARXIV FORM (1,912 characters; arXiv limit is 1,920)
+The abstract in the paper is 2,887 characters as plain text, over arXiv's limit,
+so this is a condensed version for the metadata box only. The PDF keeps the full abstract.
+
+LLM course tutors must be grounded in vetted course materials. Our prior work on a machine learning course (DS3001) found that retrieval improved grounding but that no fixed retrieval strategy served every question type. We ask whether how a corpus is structured at ingest time matters more than how much is retrieved at query time. Over the full DS3001 course and its companion online text (81 documents, about 235k tokens), we compare (A) vector RAG, as in our prior study, with (B) an LLM-compiled wiki, following Karpathy's proposal, whose linked concept pages cite their sources and are navigated at question time. Five conditions separate representation from context volume: closed book, bounded retrieval (top-k), the raw corpus in full context, bounded wiki navigation, and the full wiki in context. Retrieval and navigation are run at two token budgets. An LLM judge scores 100 questions (single-topic, cross-topic, and unanswerable controls) for correctness and groundedness, and we measure context recall. Under the matched budget the representations trade places. Wiki navigation is more accurate on cross-topic questions (9.96 vs. 9.49 out of 10; 95% CI on the difference [0.24, 0.73]) because it more often has every needed source in context; retrieval is slightly ahead on single-topic questions (9.93 vs. 9.73), where wiki summaries can omit detail. Halving the budget widens the wiki's groundedness advantage on cross-topic questions (93% vs. 73%). Navigation matched the whole-wiki condition while reading about 14% of the wiki. With everything in context the representations were indistinguishable, but the raw corpus used about 3.5 times as many input tokens. Every grounded condition beat the closed-book model, 58% of whose answers made claims the course material does not support. For instructors, the results favor a compiled, navigable wiki for answers that connect across course topics.
+
+FULL ABSTRACT AS PLAIN TEXT (for reference; too long for the form)
+Large language models are increasingly deployed as course-specific tutors to enhance student learning, but their usefulness depends on being grounded in vetted instructional materials that are often updated during the semester. Our prior work built a multimodal retrieval-augmented generation (RAG) system over an authentic machine learning course corpus (DS3001 Foundations of Machine Learning) and found that retrieval improved contextual grounding, but that fixed retrieval strategies were suboptimal as performance depended sharply on question specificity and on how text and image context were composed. That result motivates a different question: whether how a corpus is structured at ingest time matters more than how much is retrieved at query time. We present a controlled comparison of two knowledge representations over the same classroom corpus, the full DS3001 course and its companion online text (81 documents, about 235k tokens). The first is (A) vector RAG, replicating the best-performing configuration from our prior study. The second is (B) an LLM-compiled wiki, following Karpathy's proposal (Karpathy, 2026), in which the corpus is synthesized at ingest into linked concept pages that cite their source materials and that the model navigates at question time. Five conditions separate the effect of representation from the effect of context volume: generation with closed book (no access to course materials), bounded RAG retrieval (top-k), RAG corpus in full context, bounded wiki navigation (top-docs), and the full wiki in context. Wiki navigation and RAG retrieval are also evaluated on token budget cost thresholds. We evaluate 100 questions (single-topic, cross-topic, and unanswerable controls), scored by an LLM judge for correctness, context recall (gold in ctx) and groundedness in the course material. Under the matched token budget the two representations trade places. Wiki navigation is more accurate on questions that link several course topics (9.96 vs. 9.49 out of 10, 95% CI on the difference [0.24, 0.73]), because it more often brings every needed source into context. RAG retrieval is slightly ahead on single-topic questions (9.93 vs. 9.73), where the wiki's summaries sometimes omit a detail the raw files contain. Halving the token budget widens the wiki's groundedness advantage on cross-topic questions (93% vs. 73% grounded). Wiki navigation matched the whole-wiki condition while only reading about 14% of the wiki. With everything in context, the two representations were indistinguishable, though the costs were widely different with RAG retrieval using almost 4 times the number of tokens. Every grounded condition beat the closed-book model, 58% of whose answers made claims the course material does not support. For instructors, the results favor a compiled, navigable wiki to allow robust answers that connect across course topics.
+
+COMMENTS (suggested; edit freely)
+11 pages, 4 tables. Replaces v1: new title; new experiment on the full DS3001 course (81 documents, 100 questions, five conditions). Version 1 displayed an AAAI copyright notice in error; this paper has not been published by AAAI.
+
+CATEGORIES
+v1 was cs.AI (primary) with stat.CO cross-listed. Keep cs.AI. stat.CO (statistical computation) is a loose fit; cs.CY (Computers and Society) or cs.IR (Information Retrieval) may fit better as a cross-list.
+
+UPLOAD STEPS
+If the earlier v2 package is still pending (submitted but not yet announced):
+  your submissions > the pending replacement > Unsubmit, then edit it and upload this ax.tar in place of the old one.
+Otherwise:
+  your submissions > arXiv:2609.25303 > Replace.
+Then:
+1. Upload ax.tar (it contains only main.tex and main.bbl; no .bib, no generated files).
+2. On the file screen, remove anything arXiv flags as unnecessary (there should be nothing).
+3. Process, then check the arXiv-built PDF against arxiv-v2-preview.pdf (11 pages).
+4. Paste the title, condensed abstract and comments above into the metadata form.
+5. Submit. No ownership password step is needed, since you are the sole author.

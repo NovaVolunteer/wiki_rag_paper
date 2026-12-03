@@ -1,0 +1,273 @@
+\begin{thebibliography}{32}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[AboulEla et~al.(2025)AboulEla, Zabihitari, Ibrahim, Afshar, and
+  Kashef]{aboulela2025exploring}
+Sarah AboulEla, Parsa Zabihitari, Nour Ibrahim, Majid Afshar, and Rasha~F.
+  Kashef.
+\newblock Exploring {RAG} solutions to reduce hallucinations in {LLMs}.
+\newblock In \emph{2025 IEEE International Systems Conference (SysCon)}, pages
+  1--8, 2025.
+\newblock \doi{10.1109/syscon64521.2025.11014810}.
+
+\bibitem[Brown et~al.(2025)Brown, Roman, and Devereux]{brown2025systematic}
+Aaron Brown, Marius Roman, and Barry Devereux.
+\newblock A systematic literature review of retrieval-augmented generation:
+  Techniques, metrics, and challenges.
+\newblock \emph{arXiv preprint arXiv:2508.06401}, 2025.
+\newblock \doi{10.48550/arxiv.2508.06401}.
+
+\bibitem[Cochran(2026)]{cochran2026vector}
+T.~O. Cochran.
+\newblock Vector {RAG} vs {LLM}-compiled wiki: A preregistered comparison on a
+  small multi-domain research corpus.
+\newblock \emph{arXiv preprint arXiv:2605.18490}, 2026.
+\newblock \doi{10.48550/arxiv.2605.18490}.
+
+\bibitem[Es et~al.(2023)Es, James, Espinosa-Anke, and Schockaert]{ragas2023}
+Shahul Es, Jithin James, Luis Espinosa-Anke, and Steven Schockaert.
+\newblock {RAGAS}: Automated evaluation of retrieval augmented generation.
+\newblock \emph{arXiv preprint arXiv:2309.15217}, 2023.
+\newblock \doi{10.48550/arxiv.2309.15217}.
+
+\bibitem[Gao et~al.(2025)Gao, Xu, Hao, and Lu]{gao2025karag}
+Fei Gao, Si-Yuan Xu, Wei Hao, and Tao Lu.
+\newblock {KA-RAG}: Integrating knowledge graphs and agentic
+  retrieval-augmented generation for an intelligent educational
+  question-answering model.
+\newblock \emph{Applied Sciences}, 15\penalty0 (23), 2025.
+\newblock \doi{10.3390/app152312547}.
+
+\bibitem[Hou et~al.(2024)Hou, Pascale, Carnerero-Cano, Tchrakian, Marinescu,
+  Daly, Padhi, and Sattigeri]{hou2024wikicontradict}
+Yufang Hou, Alessandra Pascale, Javier Carnerero-Cano, Tigran Tchrakian, Radu
+  Marinescu, Elizabeth Daly, Inkit Padhi, and Prasanna Sattigeri.
+\newblock {WikiContradict}: A benchmark for evaluating {LLMs} on real-world
+  knowledge conflicts from {Wikipedia}.
+\newblock \emph{arXiv preprint arXiv:2406.13805}, 2024.
+\newblock \doi{10.52202/079017-3481}.
+
+\bibitem[Jain et~al.(2025)Jain, Cui, and Chen]{jain2025aligning}
+Anish Jain, Lei Cui, and Sijia Chen.
+\newblock Aligning {LLMs} for the classroom with knowledge-based retrieval: A
+  comparative {RAG} study.
+\newblock In \emph{2025 IEEE International Conference on Teaching, Assessment,
+  and Learning for Engineering (TALE)}, pages 1--8, 2025.
+\newblock \doi{10.1109/tale66047.2025.11346682}.
+
+\bibitem[Karpathy(2026)]{karpathy2026llmwiki}
+Andrej Karpathy.
+\newblock {LLM Wiki}.
+\newblock GitHub Gist, April 2026.
+\newblock URL
+  \url{https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f}.
+\newblock Created 4 April 2026. Accessed 1 December 2026.
+
+\bibitem[Ke et~al.(2025)Ke, Jin, Elangovan, Abdullah, Liu, Sia, Soh, Tung, Ong,
+  Kuo, Wu, Kovacheva, and Ting]{ke2025retrieval}
+Yuhe Ke, Liyuan Jin, Kabilan Elangovan, Hairil Abdullah, Nan Liu, Alex
+  Tiong~Heng Sia, Chai~Rick Soh, Joshua Yi~Min Tung, Jasmine Ong, Chun-Ju Kuo,
+  Shao-Chun Wu, Vesela Kovacheva, and Daniel Ting.
+\newblock Retrieval augmented generation for 10 large language models and its
+  generalizability in assessing medical fitness.
+\newblock \emph{npj Digital Medicine}, 8, 2025.
+\newblock \doi{10.1038/s41746-025-01519-z}.
+
+\bibitem[Kestin et~al.(2025)Kestin, Miller, Klales, Milbourne, and
+  Ponti]{kestin2025tutoring}
+Greg Kestin, Kelly Miller, Anna Klales, Timothy Milbourne, and Gregorio Ponti.
+\newblock {AI} tutoring outperforms in-class active learning: An {RCT}
+  introducing a novel research-based design in an authentic educational
+  setting.
+\newblock \emph{Scientific Reports}, 15, 2025.
+\newblock \doi{10.1038/s41598-025-97652-6}.
+
+\bibitem[Ko et~al.(2026)Ko, Lee, Singh, Boddy, Ford, and Huff]{ko2026toward}
+Eunhye~Grace Ko, Hakeoung~Hannah Lee, Anjali Singh, Lily Boddy, Kasey Ford, and
+  Earl~W. Huff.
+\newblock Toward scalable and responsible integration of course-specific {AI}
+  tutors: Instructor experiences with a campus-wide platform.
+\newblock In \emph{Proceedings of the 2026 CHI Conference on Human Factors in
+  Computing Systems}, 2026.
+\newblock \doi{10.1145/3772318.3791298}.
+
+\bibitem[Levonian et~al.(2023)Levonian, Li, Zhu, Gade, Henkel, Postle, and
+  Xing]{levonian2023retrieval}
+Zachary Levonian, Chenglu Li, Wangda Zhu, Anoushka Gade, Owen Henkel,
+  Millie-Ellen Postle, and Wanli Xing.
+\newblock Retrieval-augmented generation to improve math question-answering:
+  Trade-offs between groundedness and human preference.
+\newblock \emph{arXiv preprint arXiv:2310.03184}, 2023.
+\newblock \doi{10.48550/arxiv.2310.03184}.
+
+\bibitem[Lewis et~al.(2020)Lewis, Perez, Piktus, Petroni, Karpukhin, Goyal,
+  K{\"u}ttler, Lewis, Yih, Rockt{\"a}schel, Riedel, and
+  Kiela]{lewis2020retrieval}
+Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir
+  Karpukhin, Naman Goyal, Heinrich K{\"u}ttler, Mike Lewis, Wen-tau Yih, Tim
+  Rockt{\"a}schel, Sebastian Riedel, and Douwe Kiela.
+\newblock Retrieval-augmented generation for knowledge-intensive {NLP} tasks.
+\newblock \emph{Advances in Neural Information Processing Systems},
+  33:\penalty0 9459--9474, 2020.
+
+\bibitem[Li et~al.(2024)Li, Yuan, and Zhang]{li2024enhancing}
+Jiarui Li, Ye~Yuan, and Zehua Zhang.
+\newblock Enhancing {LLM} factual accuracy with {RAG} to counter
+  hallucinations: A case study on domain-specific queries in private
+  knowledge-bases.
+\newblock \emph{arXiv preprint arXiv:2403.10446}, 2024.
+\newblock \doi{10.48550/arxiv.2403.10446}.
+
+\bibitem[Li et~al.(2025{\natexlab{a}})Li, Wu, and Chiu]{li2025teacher}
+Yan Li, Yuanyuan Wu, and Thomas K.~F. Chiu.
+\newblock How teacher presence affects student engagement with a generative
+  artificial intelligence chatbot in learning designed with first principles of
+  instruction.
+\newblock \emph{Journal of Research on Technology in Education}, 58\penalty0
+  (5), 2025{\natexlab{a}}.
+\newblock \doi{10.1080/15391523.2025.2493942}.
+
+\bibitem[Li et~al.(2025{\natexlab{b}})Li, Wang, Wang, Hung, Xie, and
+  Wang]{li2025retrieval}
+Zhixun Li, Zhen Wang, Wei Wang, Kevin Hung, Haoran Xie, and Fu~Lee Wang.
+\newblock Retrieval-augmented generation for educational application: A
+  systematic survey.
+\newblock \emph{Computers and Education: Artificial Intelligence}, 8:\penalty0
+  100417, 2025{\natexlab{b}}.
+\newblock \doi{10.1016/j.caeai.2025.100417}.
+
+\bibitem[Linders and Tomczak(2025)]{linders2025knowledge}
+Jasper Linders and Jakub~M. Tomczak.
+\newblock Knowledge graph-extended retrieval augmented generation for question
+  answering.
+\newblock \emph{Applied Intelligence}, 55, 2025.
+\newblock \doi{10.1007/s10489-025-06885-5}.
+
+\bibitem[Maity et~al.(2024)Maity, Deroy, and Sarkar]{maity2024leveraging}
+Subhankar Maity, Aniket Deroy, and Sudeshna Sarkar.
+\newblock Leveraging in-context learning and retrieval-augmented generation for
+  automatic question generation in educational domains.
+\newblock In \emph{Proceedings of the 16th Annual Meeting of the Forum for
+  Information Retrieval Evaluation}, 2024.
+\newblock \doi{10.1145/3734947.3734949}.
+
+\bibitem[Neagu et~al.(2026)Neagu, Wong, Messer, Nelson, and
+  Johnson]{neagu2026rethinking}
+Alexandra Neagu, Jeffrey T.~H. Wong, Marcus Messer, Rhodri Nelson, and Peter~B.
+  Johnson.
+\newblock Rethinking scaffolding in {LLM} tutors: The interactional mismatch
+  between benchmarks and real-world deployments.
+\newblock \emph{arXiv preprint arXiv:2606.15766}, 2026.
+\newblock \doi{10.48550/arxiv.2606.15766}.
+
+\bibitem[Neha et~al.(2025)Neha, Bhati, and Shukla]{neha2025retrieval}
+Fnu Neha, Deepshikha Bhati, and Deepak~Kumar Shukla.
+\newblock Retrieval-augmented generation ({RAG}) in healthcare: A comprehensive
+  review.
+\newblock \emph{AI}, 6\penalty0 (9), 2025.
+\newblock \doi{10.3390/ai6090226}.
+
+\bibitem[Peng et~al.(2024)Peng, Zhu, Liu, Bo, Shi, Hong, Zhang, and
+  Tang]{peng2024graph}
+Boci Peng, Yun Zhu, Yongchao Liu, Xiaohe Bo, Haizhou Shi, Chuntao Hong, Yan
+  Zhang, and Siliang Tang.
+\newblock Graph retrieval-augmented generation: A survey.
+\newblock \emph{ACM Transactions on Information Systems}, 44:\penalty0 1--52,
+  2024.
+\newblock \doi{10.1145/3777378}.
+
+\bibitem[Sunil and Thakkar(2025)]{sunil2025socraticai}
+Karthik Sunil and Aalok Thakkar.
+\newblock {SocraticAI}: Transforming {LLMs} into guided {CS} tutors through
+  scaffolded interaction.
+\newblock \emph{arXiv preprint arXiv:2512.03501}, 2025.
+\newblock \doi{10.48550/arxiv.2512.03501}.
+
+\bibitem[Thway et~al.(2025)Thway, Recatala-Gomez, Lim, Hippalgaonkar, and
+  Ng]{thway2025harnessing}
+Maung Thway, Jose Recatala-Gomez, Fun~Siong Lim, Kedar Hippalgaonkar, and
+  Leonard W.~T. Ng.
+\newblock Harnessing {GenAI} for higher education: A study of a retrieval
+  augmented generation chatbot's impact on learning.
+\newblock \emph{Journal of Chemical Education}, 102\penalty0 (9), 2025.
+\newblock \doi{10.1021/acs.jchemed.5c00113}.
+
+\bibitem[Wall et~al.(2025)Wall, Bedford, and Redmond]{wall2025generative}
+Vince Wall, Alison Bedford, and Petrea Redmond.
+\newblock Generative artificial intelligence in education: Initial principles
+  developed from practitioner reflexive research.
+\newblock \emph{The Journal of Educational Research}, 118\penalty0 (6), 2025.
+\newblock \doi{10.1080/00220671.2025.2510398}.
+
+\bibitem[Wang et~al.(2025)Wang, Zainuddin, and Leng]{wang2025generative}
+Xiaoyu Wang, Zamzami Zainuddin, and Chin~Hai Leng.
+\newblock Generative artificial intelligence in pedagogical practices: A
+  systematic review of empirical studies (2022--2024).
+\newblock \emph{Cogent Education}, 12\penalty0 (1), 2025.
+\newblock \doi{10.1080/2331186x.2025.2485499}.
+
+\bibitem[Wright et~al.(2025)Wright, Guruvayur, Napolitano, Ozar, Rivera, Sai,
+  and Tafesse]{wright2026multimodal}
+Brian Wright, Vishwanath Guruvayur, Luke Napolitano, Doruk Ozar, Ali Rivera,
+  Ananya Sai, and Bereket Tafesse.
+\newblock Using digital textbook and classroom data to explore multimodal
+  (audio, visual, \& textual) {LLM} retrieval techniques.
+\newblock In \emph{Proceedings of the Sixth Workshop on Intelligent Textbooks
+  (iTextbooks'25)}, volume 4010 of \emph{CEUR Workshop Proceedings}, Palermo,
+  Italy, 2025.
+\newblock URL \url{https://ceur-ws.org/Vol-4010/itb25_s2s3.pdf}.
+
+\bibitem[Wu and Yu(2024)]{wu2024chatbots}
+Rong Wu and Zhonggen Yu.
+\newblock Do {AI} chatbots improve students' learning outcomes? {E}vidence from
+  a meta-analysis.
+\newblock \emph{British Journal of Educational Technology}, 55\penalty0 (1),
+  2024.
+\newblock \doi{10.1111/bjet.13334}.
+
+\bibitem[Wu et~al.(2026)Wu, Zhu, Zhang, Yin, and Wang]{wu2026chatgpt}
+Xinning Wu, Pei Zhu, Jinliang Zhang, Mengwei Yin, and Yingxi Wang.
+\newblock {ChatGPT}'s impact on student learning outcomes: A meta-analysis of
+  35 experimental studies.
+\newblock \emph{Humanities and Social Sciences Communications}, 13\penalty0
+  (1), 2026.
+\newblock \doi{10.1057/s41599-026-07019-z}.
+
+\bibitem[Xu et~al.(2025)Xu, Yan, Dai, and Wu]{xu2025megarag}
+Shungeng Xu, Zhenghan Yan, Chengzhi Dai, and Fan Wu.
+\newblock {MEGA-RAG}: A retrieval-augmented generation framework with
+  multi-evidence guided answer refinement for mitigating hallucinations of
+  {LLMs} in public health.
+\newblock \emph{Frontiers in Public Health}, 13, 2025.
+\newblock \doi{10.3389/fpubh.2025.1635381}.
+
+\bibitem[Zhou et~al.(2025)Zhou, Su, Sun, Wang, Wang, He, Zhang, Liang, Liu, and
+  Fang]{zhou2025indepth}
+Yingli Zhou, Yaodong Su, Youran Sun, Shu Wang, Taotao Wang, Runyuan He, Yongwei
+  Zhang, Sicong Liang, Xilin Liu, and Yuchi Fang.
+\newblock In-depth analysis of graph-based {RAG} in a unified framework.
+\newblock \emph{arXiv preprint arXiv:2503.04338}, 2025.
+\newblock \doi{10.48550/arxiv.2503.04338}.
+
+\bibitem[Zhu et~al.(2025{\natexlab{a}})Zhu, Xie, Liu, Li, and
+  Hu]{zhu2025kg2rag}
+Xiangrong Zhu, Yuexiang Xie, Yi~Liu, Yaliang Li, and Wei Hu.
+\newblock Knowledge graph-guided retrieval augmented generation.
+\newblock In \emph{Proceedings of the 2025 Conference of the North American
+  Chapter of the Association for Computational Linguistics}, pages 8912--8924,
+  2025{\natexlab{a}}.
+\newblock \doi{10.48550/arxiv.2502.06864}.
+
+\bibitem[Zhu et~al.(2025{\natexlab{b}})Zhu, Huang, Wang, Ye, Chen, and
+  Luo]{zhu2025graphsurvey}
+Zulun Zhu, Tiancheng Huang, Kai Wang, Junda Ye, Xinghe Chen, and Siqiang Luo.
+\newblock Graph-based approaches and functionalities in retrieval-augmented
+  generation: A comprehensive survey.
+\newblock \emph{ACM Computing Surveys}, 2025{\natexlab{b}}.
+\newblock \doi{10.1145/3795880}.
+
+\end{thebibliography}

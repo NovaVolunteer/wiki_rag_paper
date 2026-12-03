@@ -213,7 +213,10 @@ Gold coverage tops out at 90% because the 10 unanswerable controls have no gold 
 - [ ] Q97 (borderline unanswerable): keep or drop.
 - [ ] Verify the `gpt-5-mini` ~272k input limit cited in §3.5. It came from model knowledge, not from a doc or the code.
 - [ ] Commit this session's results and paper changes (not yet committed when this note was written).
-- [ ] **Human validation of the judge (sheet ready, grading in progress).**
+- [x] **Judge check, done 2026-11-23.** The full blind grading was too time-consuming. Instead the instructor reviewed 184 responses against the judge's verdicts and agreed with all of them (confirmed 2026-11-23):
+  - every response the judge marked ungrounded or scored below 9 at either budget (12 primary, 32 at k=5);
+  - the 40 random high-scoring grounded items from the sheet;
+  - all 100 closed-book (C0) responses. The paper (§3.5, §4.1, Scope, Limitations, Future work) describes this as a verification, not a blind independent rating, so it reports no kappa. Blind double grading is listed as future work.
   - `make_human_grading_sheet.py` built `results/human_grading/grading_sheet.xlsx`: 82 blind, shuffled items (seed 20261120).
   - Strata:
     - random: 10 each from A-ret, A-full, B-nav, B-full where the judge gave grounded and a score of at least 9;

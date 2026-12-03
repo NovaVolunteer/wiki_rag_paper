@@ -1,0 +1,90 @@
+{"id": 0, "n_claims": 4, "supported": [true, true, true, false], "recall": 0.75}
+{"id": 3, "n_claims": 6, "supported": [true, true, true, true, true, true], "recall": 1.0}
+{"id": 1, "n_claims": 6, "supported": [true, true, true, true, true, true], "recall": 1.0}
+{"id": 4, "n_claims": 6, "supported": [true, true, false, true, true, true], "recall": 0.8333333333333334}
+{"id": 2, "n_claims": 8, "supported": [true, true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 8, "n_claims": 7, "supported": [true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 5, "n_claims": 7, "supported": [true, true, false, false, false, false, true], "recall": 0.42857142857142855}
+{"id": 9, "n_claims": 8, "supported": [true, true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 7, "n_claims": 8, "supported": [true, true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 12, "n_claims": 5, "supported": [true, true, true, true, true], "recall": 1.0}
+{"id": 10, "n_claims": 6, "supported": [true, true, true, true, true, true], "recall": 1.0}
+{"id": 11, "n_claims": 5, "supported": [true, true, false, true, true], "recall": 0.8}
+{"id": 13, "n_claims": 7, "supported": [true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 17, "n_claims": 6, "supported": [true, true, true, true, true, true], "recall": 1.0}
+{"id": 6, "n_claims": 8, "supported": [true, true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 14, "n_claims": 8, "supported": [true, true, true, true, true, true, true, false], "recall": 0.875}
+{"id": 16, "n_claims": 7, "supported": [true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 15, "n_claims": 7, "supported": [true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 18, "n_claims": 6, "supported": [true, true, true, true, true, true], "recall": 1.0}
+{"id": 20, "n_claims": 8, "supported": [true, true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 22, "n_claims": 5, "supported": [true, true, true, true, true], "recall": 1.0}
+{"id": 19, "n_claims": 6, "supported": [false, false, false, true, false, false], "recall": 0.16666666666666666}
+{"id": 21, "n_claims": 6, "supported": [true, true, true, true, true, true], "recall": 1.0}
+{"id": 24, "n_claims": 5, "supported": [true, true, true, true, true], "recall": 1.0}
+{"id": 23, "n_claims": 7, "supported": [true, false, false, true, true, false, false], "recall": 0.42857142857142855}
+{"id": 25, "n_claims": 7, "supported": [true, true, true, true, true, true, false], "recall": 0.8571428571428571}
+{"id": 26, "n_claims": 8, "supported": [true, true, true, true, true, true, true, false], "recall": 0.875}
+{"id": 29, "n_claims": 7, "supported": [true, true, true, false, false, false, false], "recall": 0.42857142857142855}
+{"id": 27, "n_claims": 7, "supported": [true, true, true, true, true, false, true], "recall": 0.8571428571428571}
+{"id": 28, "n_claims": 8, "supported": [true, true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 30, "n_claims": 5, "supported": [true, true, false, false, true], "recall": 0.6}
+{"id": 34, "n_claims": 8, "supported": [true, true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 32, "n_claims": 8, "supported": [true, true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 33, "n_claims": 8, "supported": [true, false, true, true, true, true, true, true], "recall": 0.875}
+{"id": 35, "n_claims": 6, "supported": [true, true, true, true, false, true], "recall": 0.8333333333333334}
+{"id": 31, "n_claims": 7, "supported": [true, true, true, false, true, true, true], "recall": 0.8571428571428571}
+{"id": 37, "n_claims": 8, "supported": [true, true, true, true, true, false, false, true], "recall": 0.75}
+{"id": 40, "n_claims": 7, "supported": [true, false, true, true, true, true, true], "recall": 0.8571428571428571}
+{"id": 39, "n_claims": 7, "supported": [false, false, false, true, false, true, false], "recall": 0.2857142857142857}
+{"id": 36, "n_claims": 6, "supported": [true, true, false, true, false, true], "recall": 0.6666666666666666}
+{"id": 43, "n_claims": 7, "supported": [true, true, true, false, true, true, true], "recall": 0.8571428571428571}
+{"id": 42, "n_claims": 8, "supported": [true, true, false, true, true, false, false, false], "recall": 0.5}
+{"id": 38, "n_claims": 6, "supported": [true, true, true, true, false, false], "recall": 0.6666666666666666}
+{"id": 41, "n_claims": 7, "supported": [true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 50, "n_claims": 7, "supported": [true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 52, "n_claims": 7, "supported": [true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 44, "n_claims": 7, "supported": [false, true, false, false, true, true, true], "recall": 0.5714285714285714}
+{"id": 54, "n_claims": 4, "supported": [true, true, true, true], "recall": 1.0}
+{"id": 53, "n_claims": 7, "supported": [true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 55, "n_claims": 6, "supported": [true, true, true, true, true, true], "recall": 1.0}
+{"id": 51, "n_claims": 8, "supported": [true, true, true, false, false, false, false, false], "recall": 0.375}
+{"id": 56, "n_claims": 6, "supported": [true, true, false, true, true, true], "recall": 0.8333333333333334}
+{"id": 59, "n_claims": 7, "supported": [true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 58, "n_claims": 5, "supported": [true, true, true, true, true], "recall": 1.0}
+{"id": 57, "n_claims": 6, "supported": [true, true, true, true, true, true], "recall": 1.0}
+{"id": 60, "n_claims": 8, "supported": [true, true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 62, "n_claims": 8, "supported": [true, true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 61, "n_claims": 7, "supported": [true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 65, "n_claims": 7, "supported": [true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 66, "n_claims": 8, "supported": [true, true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 64, "n_claims": 7, "supported": [true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 63, "n_claims": 8, "supported": [true, true, true, true, true, true, true, false], "recall": 0.875}
+{"id": 68, "n_claims": 7, "supported": [true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 70, "n_claims": 8, "supported": [true, true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 67, "n_claims": 7, "supported": [true, true, false, true, true, true, true], "recall": 0.8571428571428571}
+{"id": 69, "n_claims": 5, "supported": [true, false, false, true, true], "recall": 0.6}
+{"id": 71, "n_claims": 7, "supported": [true, true, false, true, true, true, true], "recall": 0.8571428571428571}
+{"id": 74, "n_claims": 6, "supported": [true, true, false, true, true, false], "recall": 0.6666666666666666}
+{"id": 72, "n_claims": 8, "supported": [true, true, true, true, true, false, true, false], "recall": 0.75}
+{"id": 75, "n_claims": 6, "supported": [true, true, false, true, false, true], "recall": 0.6666666666666666}
+{"id": 76, "n_claims": 8, "supported": [true, false, false, true, true, true, true, true], "recall": 0.75}
+{"id": 73, "n_claims": 7, "supported": [true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 78, "n_claims": 8, "supported": [true, true, false, false, true, true, true, true], "recall": 0.75}
+{"id": 79, "n_claims": 7, "supported": [true, true, false, false, true, true, false], "recall": 0.5714285714285714}
+{"id": 81, "n_claims": 8, "supported": [true, true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 80, "n_claims": 6, "supported": [true, true, true, true, true, true], "recall": 1.0}
+{"id": 82, "n_claims": 8, "supported": [true, false, true, false, true, false, false, false], "recall": 0.375}
+{"id": 83, "n_claims": 7, "supported": [false, true, true, true, true, true, true], "recall": 0.8571428571428571}
+{"id": 77, "n_claims": 7, "supported": [true, true, false, true, false, true, true], "recall": 0.7142857142857143}
+{"id": 84, "n_claims": 6, "supported": [false, true, false, true, true, true], "recall": 0.6666666666666666}
+{"id": 86, "n_claims": 7, "supported": [true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 90, "n_claims": 7, "supported": [true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 85, "n_claims": 8, "supported": [true, true, false, true, false, true, true, true], "recall": 0.75}
+{"id": 89, "n_claims": 7, "supported": [true, true, true, true, true, true, false], "recall": 0.8571428571428571}
+{"id": 92, "n_claims": 7, "supported": [true, true, true, true, true, true, false], "recall": 0.8571428571428571}
+{"id": 87, "n_claims": 7, "supported": [true, false, false, true, true, true, false], "recall": 0.5714285714285714}
+{"id": 94, "n_claims": 8, "supported": [true, true, true, true, false, true, true, true], "recall": 0.875}
+{"id": 91, "n_claims": 8, "supported": [true, true, true, true, true, true, true, true], "recall": 1.0}
+{"id": 88, "n_claims": 7, "supported": [false, false, true, false, true, true, false], "recall": 0.42857142857142855}
+{"id": 93, "n_claims": 8, "supported": [true, true, false, true, true, true, true, true], "recall": 0.875}

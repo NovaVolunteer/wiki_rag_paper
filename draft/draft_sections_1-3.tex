@@ -174,6 +174,14 @@ An LLM judge from a different provider than the answerer (\texttt{gpt-5-mini}), 
 \end{itemize}
 As a single summary, we also report mean correctness over all questions with every refusal scored at the floor (1). This summary penalizes refusals and never rewards them, so it cannot favor a condition that refuses often. A justified refusal is never counted as fabrication, and an unjustified refusal is counted as a miss. C0 has no material to refer to, so its refusals are reported but not split into justified and unjustified.
 
+\textbf{Instructor check of the judge.} The course instructor reviewed 184 graded responses against the course material and the judge's verdicts, in three groups:
+\begin{itemize}
+\item 40 random responses (fixed seed), 10 from each condition with course material, drawn from those the judge rated grounded with a score of at least 9;
+\item every response the judge marked ungrounded or scored below 9 at either budget (44: 12 from the primary run and 32 from the half-budget run);
+\item all 100 closed-book responses.
+\end{itemize}
+The review therefore covers every negative call by the judge, on which the groundedness and fabrication findings rest, and every closed-book verdict behind the fabrication rate. The review is a check of the judge's verdicts, not an independent rating. The instructor saw the judge's calls rather than grading each response blind, so it yields no inter-rater agreement statistic.
+
 \subsection{Statistical Analysis and Full Protocol}
 
 We report 95\% bootstrap confidence intervals by resampling questions. Pairwise differences between conditions are computed per question and bootstrapped as paired differences. The primary analysis uses the $k{=}10$ / 15{,}000-token budget. The $k{=}5$ / 7{,}500-token run of A-ret and B-nav is reported as a secondary analysis of the same matched-budget contrast. The full protocol additionally repeats each run (10 rounds, as in our prior paper) to separate answerer and judge stochasticity from question-sampling error. It also adds claim--citation alignment, cost (ingest compute, query tokens, latency), and a knowledge-shift phase in which a subset of source materials is revised, both representations are re-ingested, and affected questions are re-asked to measure staleness and update cost \citep{jain2025aligning,hou2024wikicontradict}.
@@ -211,7 +219,7 @@ Table~\ref{tab:headline} shows three things. First, every grounded condition bea
 
 Second, once course material is in context, fabrication disappears. No grounded condition, at either budget, produced more than one unflagged ungrounded answer. The few ungrounded answers (0--4 per condition) were all \emph{flagged}: the answer told the student which part went beyond the course material. Refusals were also rare: C0 and B-full each declined one answerable question, and no other condition declined any.
 
-Third, all four grounded conditions are close to the ceiling (9.71--9.89). The remaining differences are small in absolute terms, so the comparisons below turn on fractions of a point.
+Third, all four grounded conditions are close to the ceiling (9.71--9.89). The remaining differences are small in absolute terms, so the comparisons below turn on fractions of a point. In the instructor's review of 184 responses (Section~3.5), the instructor agreed with the judge's verdict on every one: all of the judge's ungrounded and low-score calls at both budgets, a random sample of 40 high-scoring grounded answers, and all 100 closed-book verdicts.
 
 \subsection{Representation Under a Matched Budget}
 
@@ -266,7 +274,7 @@ With no selection step, the two representations are indistinguishable: B-full $-
 This evaluation implements a scoped-down version of the protocol in Section~3, in ways that bound how much weight its results should carry.
 \begin{itemize}
 \item The corpus covers the full course, but it is text-only: images, figures and data files are excluded.
-\item Scoring uses a single LLM-judge rating and a binary groundedness flag rather than the RAGAS triad. The judge's reference is the wiki plus gold and cited raw files rather than the whole raw corpus.
+\item Scoring uses a single LLM-judge rating and a binary groundedness flag rather than the RAGAS triad. The judge was checked by instructor review of its verdicts, not by blind, independent double grading. The judge's reference is the wiki plus gold and cited raw files rather than the whole raw corpus.
 \item Each condition was answered and graded once per question. The bootstrap CIs therefore cover question-sampling error but not answerer or judge stochasticity, which would need repeated runs.
 \item Scores are near the ceiling. With every grounded condition above 9.7 out of 10, the score scale has little room to separate conditions, and several differences rest on a handful of questions.
 \item Ingest cost was not measured, and the knowledge-shift phase has not been run.
@@ -291,7 +299,7 @@ The large contrast is between having course material and not. The closed-book an
 Beyond the scoping limits in Section~\ref{sec:scope}, four broader threats apply.
 \begin{itemize}
 \item Generalization is untested beyond a single course and its topic mix.
-\item The LLM-judge scores and groundedness flag have not been validated against human raters. With scores this close to the ceiling, small judge biases could change the order of conditions.
+\item The judge was checked only by the instructor's review of 184 verdicts, all of which the instructor accepted. Its high-scoring grounded verdicts, the large majority, were checked only on a random sample of 40. A reviewer who sees the judge's verdict may be anchored by it, and the review was not designed to detect small score differences. With scores this close to the ceiling, small judge biases could still change the order of conditions.
 \item A-ret's chunking and embedding configuration is inherited unchanged from our prior study, including an embedder that reads only the first 384 word-pieces of each 1{,}500-token chunk. A re-tuned retriever, or one that decomposes multi-topic questions, could narrow the cross-page gap.
 \item The question set was generated by an LLM from the raw files and reviewed by the course instructor. Half the questions were retained from an earlier set on seven topics, so those topics are covered more densely than the nine added ones.
 \end{itemize}
@@ -301,7 +309,7 @@ Beyond the scoping limits in Section~\ref{sec:scope}, four broader threats apply
 This study leaves RQ3 only partly answered. Query cost is measured, but citation alignment, robustness to curriculum updates and ingest cost are not. The open elements of the protocol in Section~3 are:
 \begin{itemize}
 \item repeated runs, to separate answerer and judge stochasticity from question sampling;
-\item human validation of the judge;
+\item blind, independent human grading of a sample, to measure inter-rater agreement with the judge;
 \item the RAGAS triad in place of the single-score proxy;
 \item the knowledge-shift phase;
 \item a multimodal corpus that includes slide images and figures.

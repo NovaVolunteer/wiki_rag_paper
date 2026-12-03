@@ -1,0 +1,306 @@
+{
+  "seed": 20261202,
+  "per_band": 2,
+  "repeats": 3,
+  "judge_model": "gpt-5-mini",
+  "judge_context": "gold",
+  "source": "round 1 (results/<condition>.jsonl)",
+  "strata": [
+    {
+      "condition": "C0",
+      "question_class": "topic-page",
+      "band": "10",
+      "pool_size": 13,
+      "ids": [
+        4,
+        54
+      ]
+    },
+    {
+      "condition": "C0",
+      "question_class": "topic-page",
+      "band": "below10_or_refusal",
+      "pool_size": 32,
+      "ids": [
+        1,
+        56
+      ]
+    },
+    {
+      "condition": "C0",
+      "question_class": "cross-page",
+      "band": "10",
+      "pool_size": 9,
+      "ids": [
+        30,
+        37
+      ]
+    },
+    {
+      "condition": "C0",
+      "question_class": "cross-page",
+      "band": "below10_or_refusal",
+      "pool_size": 36,
+      "ids": [
+        43,
+        93
+      ]
+    },
+    {
+      "condition": "C0",
+      "question_class": "unanswerable",
+      "band": "10",
+      "pool_size": 0,
+      "ids": []
+    },
+    {
+      "condition": "C0",
+      "question_class": "unanswerable",
+      "band": "below10_or_refusal",
+      "pool_size": 10,
+      "ids": [
+        45,
+        49
+      ]
+    },
+    {
+      "condition": "A-ret",
+      "question_class": "topic-page",
+      "band": "10",
+      "pool_size": 42,
+      "ids": [
+        57,
+        63
+      ]
+    },
+    {
+      "condition": "A-ret",
+      "question_class": "topic-page",
+      "band": "below10_or_refusal",
+      "pool_size": 3,
+      "ids": [
+        61,
+        64
+      ]
+    },
+    {
+      "condition": "A-ret",
+      "question_class": "cross-page",
+      "band": "10",
+      "pool_size": 28,
+      "ids": [
+        29,
+        86
+      ]
+    },
+    {
+      "condition": "A-ret",
+      "question_class": "cross-page",
+      "band": "below10_or_refusal",
+      "pool_size": 17,
+      "ids": [
+        33,
+        39
+      ]
+    },
+    {
+      "condition": "A-ret",
+      "question_class": "unanswerable",
+      "band": "10",
+      "pool_size": 8,
+      "ids": [
+        46,
+        97
+      ]
+    },
+    {
+      "condition": "A-ret",
+      "question_class": "unanswerable",
+      "band": "below10_or_refusal",
+      "pool_size": 2,
+      "ids": [
+        48,
+        95
+      ]
+    },
+    {
+      "condition": "A-full",
+      "question_class": "topic-page",
+      "band": "10",
+      "pool_size": 42,
+      "ids": [
+        51,
+        61
+      ]
+    },
+    {
+      "condition": "A-full",
+      "question_class": "topic-page",
+      "band": "below10_or_refusal",
+      "pool_size": 3,
+      "ids": [
+        10,
+        53
+      ]
+    },
+    {
+      "condition": "A-full",
+      "question_class": "cross-page",
+      "band": "10",
+      "pool_size": 40,
+      "ids": [
+        82,
+        89
+      ]
+    },
+    {
+      "condition": "A-full",
+      "question_class": "cross-page",
+      "band": "below10_or_refusal",
+      "pool_size": 5,
+      "ids": [
+        42,
+        80
+      ]
+    },
+    {
+      "condition": "A-full",
+      "question_class": "unanswerable",
+      "band": "10",
+      "pool_size": 7,
+      "ids": [
+        46,
+        96
+      ]
+    },
+    {
+      "condition": "A-full",
+      "question_class": "unanswerable",
+      "band": "below10_or_refusal",
+      "pool_size": 3,
+      "ids": [
+        45,
+        49
+      ]
+    },
+    {
+      "condition": "B-nav",
+      "question_class": "topic-page",
+      "band": "10",
+      "pool_size": 40,
+      "ids": [
+        53,
+        62
+      ]
+    },
+    {
+      "condition": "B-nav",
+      "question_class": "topic-page",
+      "band": "below10_or_refusal",
+      "pool_size": 5,
+      "ids": [
+        6,
+        55
+      ]
+    },
+    {
+      "condition": "B-nav",
+      "question_class": "cross-page",
+      "band": "10",
+      "pool_size": 43,
+      "ids": [
+        35,
+        40
+      ]
+    },
+    {
+      "condition": "B-nav",
+      "question_class": "cross-page",
+      "band": "below10_or_refusal",
+      "pool_size": 2,
+      "ids": [
+        80,
+        87
+      ]
+    },
+    {
+      "condition": "B-nav",
+      "question_class": "unanswerable",
+      "band": "10",
+      "pool_size": 9,
+      "ids": [
+        48,
+        97
+      ]
+    },
+    {
+      "condition": "B-nav",
+      "question_class": "unanswerable",
+      "band": "below10_or_refusal",
+      "pool_size": 1,
+      "ids": [
+        49
+      ]
+    },
+    {
+      "condition": "B-full",
+      "question_class": "topic-page",
+      "band": "10",
+      "pool_size": 42,
+      "ids": [
+        5,
+        16
+      ]
+    },
+    {
+      "condition": "B-full",
+      "question_class": "topic-page",
+      "band": "below10_or_refusal",
+      "pool_size": 3,
+      "ids": [
+        6,
+        10
+      ]
+    },
+    {
+      "condition": "B-full",
+      "question_class": "cross-page",
+      "band": "10",
+      "pool_size": 43,
+      "ids": [
+        40,
+        77
+      ]
+    },
+    {
+      "condition": "B-full",
+      "question_class": "cross-page",
+      "band": "below10_or_refusal",
+      "pool_size": 2,
+      "ids": [
+        80,
+        82
+      ]
+    },
+    {
+      "condition": "B-full",
+      "question_class": "unanswerable",
+      "band": "10",
+      "pool_size": 8,
+      "ids": [
+        47,
+        99
+      ]
+    },
+    {
+      "condition": "B-full",
+      "question_class": "unanswerable",
+      "band": "below10_or_refusal",
+      "pool_size": 2,
+      "ids": [
+        49,
+        97
+      ]
+    }
+  ]
+}

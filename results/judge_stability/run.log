@@ -1,0 +1,101 @@
+using existing sample results\judge_stability\sample.json (seed 20261202)
+  C0      topic-page    10                  pool= 13 picked=[4, 54]
+  C0      topic-page    below10_or_refusal  pool= 32 picked=[1, 56]
+  C0      cross-page    10                  pool=  9 picked=[30, 37]
+  C0      cross-page    below10_or_refusal  pool= 36 picked=[43, 93]
+  C0      unanswerable  10                  pool=  0 picked=[]
+  C0      unanswerable  below10_or_refusal  pool= 10 picked=[45, 49]
+  A-ret   topic-page    10                  pool= 42 picked=[57, 63]
+  A-ret   topic-page    below10_or_refusal  pool=  3 picked=[61, 64]
+  A-ret   cross-page    10                  pool= 28 picked=[29, 86]
+  A-ret   cross-page    below10_or_refusal  pool= 17 picked=[33, 39]
+  A-ret   unanswerable  10                  pool=  8 picked=[46, 97]
+  A-ret   unanswerable  below10_or_refusal  pool=  2 picked=[48, 95]
+  A-full  topic-page    10                  pool= 42 picked=[51, 61]
+  A-full  topic-page    below10_or_refusal  pool=  3 picked=[10, 53]
+  A-full  cross-page    10                  pool= 40 picked=[82, 89]
+  A-full  cross-page    below10_or_refusal  pool=  5 picked=[42, 80]
+  A-full  unanswerable  10                  pool=  7 picked=[46, 96]
+  A-full  unanswerable  below10_or_refusal  pool=  3 picked=[45, 49]
+  B-nav   topic-page    10                  pool= 40 picked=[53, 62]
+  B-nav   topic-page    below10_or_refusal  pool=  5 picked=[6, 55]
+  B-nav   cross-page    10                  pool= 43 picked=[35, 40]
+  B-nav   cross-page    below10_or_refusal  pool=  2 picked=[80, 87]
+  B-nav   unanswerable  10                  pool=  9 picked=[48, 97]
+  B-nav   unanswerable  below10_or_refusal  pool=  1 picked=[49]
+  B-full  topic-page    10                  pool= 42 picked=[5, 16]
+  B-full  topic-page    below10_or_refusal  pool=  3 picked=[6, 10]
+  B-full  cross-page    10                  pool= 43 picked=[40, 77]
+  B-full  cross-page    below10_or_refusal  pool=  2 picked=[80, 82]
+  B-full  unanswerable  10                  pool=  8 picked=[47, 99]
+  B-full  unanswerable  below10_or_refusal  pool=  2 picked=[49, 97]
+rescoring: 171 judge calls to make (0 already done)
+  20/171
+  40/171
+  60/171
+  80/171
+  100/171
+  120/171
+  140/171
+  160/171
+  171/171
+{
+  "sample": {
+    "seed": 20261202,
+    "answers": 57,
+    "grades_per_answer": 4.0
+  },
+  "all_answers_weighted": {
+    "n_answers": 57,
+    "mean_within_answer_sd": 0.2404371003334962,
+    "pooled_within_answer_sd": 0.41995526023032337,
+    "share_all_grades_identical": 0.6218655967903711,
+    "share_all_grades_within_1": 0.9388164493480441,
+    "share_range_ge_3": 0.01905717151454363,
+    "answer_refusal_flip_rate": 0.044,
+    "grounded_flip_rate": 0.112
+  },
+  "sample_unweighted": {
+    "n_answers": 57,
+    "mean_within_answer_sd": 0.3469322005406342,
+    "pooled_within_answer_sd": 0.504444531850912,
+    "share_all_grades_identical": 0.44642857142857145,
+    "share_all_grades_within_1": 0.9285714285714286,
+    "share_range_ge_3": 0.03571428571428571,
+    "answer_refusal_flip_rate": 0.05263157894736842,
+    "grounded_flip_rate": 0.14035087719298245
+  },
+  "stress_test_below10_or_refusal": {
+    "n_answers": 29,
+    "mean_within_answer_sd": 0.5811965247105808,
+    "pooled_within_answer_sd": 0.6703765821571946,
+    "share_all_grades_identical": 0.10714285714285714,
+    "share_all_grades_within_1": 0.8571428571428571,
+    "share_range_ge_3": 0.07142857142857142,
+    "answer_refusal_flip_rate": 0.10344827586206896,
+    "grounded_flip_rate": 0.20689655172413793
+  },
+  "score10_stratum": {
+    "n_answers": 28,
+    "mean_within_answer_sd": 0.11266787637068755,
+    "pooled_within_answer_sd": 0.2439750182371333,
+    "share_all_grades_identical": 0.7857142857142857,
+    "share_all_grades_within_1": 1.0,
+    "share_range_ge_3": 0.0,
+    "answer_refusal_flip_rate": 0.0,
+    "grounded_flip_rate": 0.07142857142857142
+  },
+  "agreement_on_sample": {
+    "krippendorff_alpha_ordinal": 0.531128714294515,
+    "krippendorff_alpha_interval": 0.7739365073615965,
+    "icc1": 0.784906458091111,
+    "note": "computed on the stratified sample, which over-represents low scores; agreement coefficients depend on between-answer spread, so these are not population estimates"
+  },
+  "effect_size_context": {
+    "judge_noise_sd_weighted": 0.41995526023032337,
+    "judge_only_se_of_paired_diff_45q_single_run": 0.08853434251310333,
+    "judge_only_se_of_paired_diff_45q_5_runs": 0.03959376164050972,
+    "cross_page_gap_B-nav_minus_A-ret_round1": 0.47,
+    "gap_over_judge_se_single_run": 5.3086744268806045
+  }
+}

@@ -1,0 +1,802 @@
+{
+ "0": [
+  "kNN classifies observations by computing distances between them.",
+  "The scale of each feature directly affects which points are considered nearest in kNN.",
+  "If one feature is measured in much larger units than the others, differences in that feature can dominate the distance calculation and overwhelm the influence of other variables.",
+  "Standard scaling or MinMax normalization are used to put features on comparable scales before applying kNN."
+ ],
+ "1": [
+  "When k=1 in k-nearest neighbors, the prediction equals the label of the single nearest training point.",
+  "k=1 kNN can produce very complex decision boundaries and may overfit noise, mislabeled observations, or overlapping classes.",
+  "Increasing k makes predictions based on a majority vote among more neighbors.",
+  "Larger k usually yields smoother decision boundaries and reduces sensitivity to individual noisy points.",
+  "Using a larger k often improves generalization to unseen data compared with k=1.",
+  "The tradeoff is that a larger k can miss fine-grained structure in the problem space, while a smaller k captures local patterns but is more noise-sensitive."
+ ],
+ "2": [
+  "The workflow inspects categorical variables.",
+  "The job variable is collapsed from many categories into employed versus unemployed to reduce complexity.",
+  "Categorical columns are converted to category types.",
+  "The workflow checks for missing data.",
+  "Numeric columns are normalized with MinMax scaling.",
+  "Categorical variables are one-hot encoded into binary columns.",
+  "These preprocessing steps matter because kNN uses distance calculations, so numeric features need comparable scales and categorical features must be converted into a form the algorithm can use.",
+  "The data is split into train, test, and validation sets using stratification on the target."
+ ],
+ "3": [
+  "Nested cross-validation separates hyperparameter tuning from final performance estimation.",
+  "The inner loop of nested cross-validation tests different k values and selects the best one.",
+  "The outer loop of nested cross-validation evaluates model performance on held-out folds.",
+  "Using nested cross-validation avoids information leakage from the test set into the k-selection process.",
+  "Nested cross-validation gives a less biased estimate of how the model will perform on unseen data.",
+  "The described workflow uses an outer 5-fold cross-validation for overall evaluation and an inner 3-fold cross-validation for tuning k while keeping the test set independent."
+ ],
+ "4": [
+  "The data are separated into three partitions (training, tuning, and testing) so each partition has a different role.",
+  "The training set is used to fit models during cross-validation and hyperparameter search.",
+  "The tuning set is used to evaluate the selected model and to examine performance choices such as confusion matrices and threshold adjustments.",
+  "The test set is reserved for a final assessment of model performance on data not used for fitting or tuning.",
+  "Stratification is used to preserve the class proportions of the target variable in each partition.",
+  "Preserving class proportions across partitions is especially important when one class is less common than the other."
+ ],
+ "5": [
+  "Decision trees can overfit by growing too complex and learning noise or sample-specific patterns rather than the true relationship.",
+  "If a decision tree becomes very deep, the number of leaves can grow rapidly, potentially creating nearly one leaf per observation.",
+  "Hyperparameters used to control tree overfitting include maximum depth, minimum samples for splits or leaves, maximum leaf nodes, and cost-complexity pruning.",
+  "In the Python examples, GridSearchCV was used to search over max_depth values.",
+  "The Python function cost_complexity_pruning_path was used to explore ccp_alpha (cost-complexity) values.",
+  "Increasing ccp_alpha causes more pruning of the tree, which reduces tree depth and node count.",
+  "Cross-validation is used to choose hyperparameter settings that generalize better to new data."
+ ],
+ "6": [
+  "Exhaustive split search tends to favor variables that offer more possible split points.",
+  "An ordered (numeric) variable with many distinct values yields many possible threshold splits.",
+  "An unordered (categorical) variable with many categories produces a very large number of possible subset splits.",
+  "Having more candidate splits gives a variable more chances to produce an apparently good split, increasing its probability of being selected even if it is not more informative.",
+  "GUIDE reduces this selection bias by separating variable selection from split-point selection.",
+  "GUIDE first tests each predictor's association with the response and selects the most significant predictor.",
+  "GUIDE then searches for the best split only on the predictor chosen by the significance test.",
+  "Because of this two-step procedure, when predictors are independent of the target, each predictor has an equal chance of being selected."
+ ],
+ "7": [
+  "Classification trees in Python are created with sklearn.tree.DecisionTreeClassifier.",
+  "Hyperparameter tuning for decision trees is typically done by combining DecisionTreeClassifier, sklearn.model_selection.GridSearchCV, and fit().",
+  "Repeated stratified cross-validation uses sklearn.model_selection.RepeatedStratifiedKFold.",
+  "The best tuned model from GridSearchCV is available as model.best_estimator_ and cross-validation results are in model.cv_results_.",
+  "Trees can be plotted using sklearn.tree.export_graphviz, passing feature names and class labels.",
+  "Feature importances are available on a fitted estimator as estimator.feature_importances_.",
+  "Confusion matrices can be displayed with sklearn.metrics.ConfusionMatrixDisplay.from_estimator.",
+  "Cost-complexity pruning is supported via DecisionTreeClassifier.cost_complexity_pruning_path, which returns ccp_alphas and impurities for manually building pruned models."
+ ],
+ "8": [
+  "Setting the probability threshold to 0 results in every instance being classified as fraud.",
+  "When the threshold is 0, there are no false negatives because every actual fraud case is classified as fraud.",
+  "When the threshold is 0, there are many false positives because non-fraud cases are also labeled fraud.",
+  "Setting the probability threshold to 100 results in no instances being classified as fraud.",
+  "When the threshold is 100, there are no false positives because nothing is labeled as fraud.",
+  "When the threshold is 100, all actual fraud cases become false negatives because they are not labeled as fraud.",
+  "The choice of threshold controls the tradeoff between catching true frauds (reducing false negatives) and incorrectly flagging non-frauds (increasing false positives)."
+ ],
+ "9": [
+  "True positive rate is also called sensitivity or recall.",
+  "True positive rate is calculated as TP / (TP + FN).",
+  "True positive rate is the proportion of actual positive cases correctly labeled positive.",
+  "False positive rate is calculated as FP / (FP + TN).",
+  "False positive rate is the proportion of actual negative cases incorrectly labeled positive.",
+  "In the given fraud example, TPR = 10 / (10 + 22) = .31.",
+  "In the given fraud example, FPR = 7 / (7 + 96) = .06.",
+  "An ROC curve plots TPR on the y-axis and FPR on the x-axis across different classification thresholds."
+ ],
+ "10": [
+  "Rows with missing values are dropped from the dataset.",
+  "The target variable is converted to a categorical type.",
+  "Numeric predictors used for classification (age, duration, balance) are standardized with StandardScaler.",
+  "Standardization converts numeric predictors to z-score-like values so kNN distance calculations are not dominated by variables on larger scales.",
+  "Predictor variables and the target variable are separated before modelling.",
+  "The data are split into training, tuning, and test-related sets using stratification to preserve class proportions and fixed random states for reproducibility."
+ ],
+ "11": [
+  "Predicted classes are required for discrete-label evaluation metrics such as a confusion matrix and F1 score.",
+  "Predicted class probabilities are required for threshold-based evaluation and probability-based metrics.",
+  "Examples of probability-based evaluations include adjusting the classification threshold, plotting an ROC curve, calculating AUC, and computing log loss.",
+  "Saving predicted classes and predicted probabilities together with the true target in one dataframe makes it easier to compare predictions, probabilities, and outcomes.",
+  "Keeping both predicted classes and probabilities enables evaluating the same model using multiple evaluation methods."
+ ],
+ "12": [
+  "Prevalence equals the percentage of the positive class in the test data.",
+  "Prevalence provides a baseline for interpreting model performance.",
+  "Metrics such as accuracy and log loss can be misleading if prevalence is unknown.",
+  "Class imbalance (a rare or common positive class) can particularly cause metrics to be misleading.",
+  "Proper evaluation requires explaining what metrics mean for the specific classification question and diagnosing the model's weaknesses and vulnerabilities."
+ ],
+ "13": [
+  "The decision tree regressor used in Python requires all features to be numeric.",
+  "The text-based quality-rank variable was transformed with an ordinal encoder before fitting the model.",
+  "The example first dropped rows with missing values.",
+  "Predictors were separated from the target, with alcohol used as the outcome variable.",
+  "The data was split in two stages: first 70% was assigned to training and 30% held out.",
+  "The held-out 30% was then split in half to create separate tuning and test sets.",
+  "The procedure produced training, tuning, and test datasets for model building and evaluation."
+ ],
+ "14": [
+  "The pipeline keeps preprocessing tied to the model-fitting process.",
+  "Rows with missing target values are dropped.",
+  "Missing predictor values are handled inside the pipeline rather than before cross-validation.",
+  "Numerical predictor columns are imputed using the median.",
+  "Categorical predictor columns are ordinally encoded and then median-imputed.",
+  "Combining preprocessing with the decision tree causes preprocessing to run separately within each cross-validation fold.",
+  "Performing preprocessing inside each fold is computationally heavier than doing it once beforehand but better simulates real-world use because imputed medians are computed from only that fold's training data.",
+  "Using a pipeline consolidates preprocessing and modeling, making the workflow easier to replicate on other datasets."
+ ],
+ "15": [
+  "A good clustering result should have small intra-cluster distance and large inter-cluster distance.",
+  "Intra-cluster distance describes how spread out the points are within the same cluster, so smaller values mean the cluster is more cohesive.",
+  "Inter-cluster distance describes how far apart different clusters are, so larger values mean the clusters are more distinct.",
+  "Total variation equals within-cluster variation plus between-cluster variation (sum of squares decomposition).",
+  "Variance explained by clusters is calculated as between-cluster variation divided by total variation.",
+  "A higher variance-explained ratio means the clustering accounts for more of the overall variation in the data.",
+  "A higher variance-explained value does not automatically imply the clustering is substantively useful."
+ ],
+ "16": [
+  "The voting example clusters members of Congress using counts of three vote types: \"aye,\" \"nay,\" and \"other\".",
+  "The purpose of the clustering is to detect voting-pattern structure, such as polarization or members who vote differently from their party.",
+  "After clustering, party labels can be used to interpret or validate patterns\u2014for example, to see whether Democrats and Republicans form distinct groups or whether some members are outliers.",
+  "Members with similar vote-counts may not have voted on the exact same set of bills, so similarity in counts does not guarantee similar voting behavior on specific issues.",
+  "External political factors that could influence votes are not included in the clustering.",
+  "The clustering based on vote counts should be treated as a preliminary analysis, not a definitive conclusion about legislators' behavior.",
+  "Domain knowledge is required to determine whether observed clusters reflect meaningful political insights, such as identifying possible swing votes."
+ ],
+ "17": [
+  "Hard voting assigns the final class by majority vote across the models in the ensemble.",
+  "If KNN, logistic regression, SVM, and a decision tree predict 1, 0, 1, and 1 respectively, a hard-voting ensemble predicts 1.",
+  "Soft voting combines predicted class probabilities from models and selects the class with the highest combined probability.",
+  "Soft voting requires models that output probabilities or can be configured to produce probability estimates.",
+  "Aggregating many predictors that are slightly better than random increases the chance that the majority vote is correct.",
+  "Ensembles are particularly likely to outperform individual learners when the individual models' errors are independent or weakly correlated."
+ ],
+ "18": [
+  "Bagging creates multiple training sets by sampling the original data with replacement.",
+  "Each decision tree in bagging is trained on a different bootstrap sample.",
+  "Training trees on different samples makes individual trees less identical than if all were trained on the same dataset.",
+  "Reducing similarity between trees lowers variance and helps prevent overfitting.",
+  "Random forests add randomness by selecting a subset of features when building trees or making splits.",
+  "Selecting feature subsets reduces correlation among trees so their aggregated prediction is more reliable than a single deterministic tree."
+ ],
+ "19": [
+  "Use enough trees (n_estimators) so that each input row is predicted multiple times by the ensemble; avoid using too few trees.",
+  "Fit and compare several n_estimators values using out-of-bag (OOB) error as the comparison metric; OOB error equals 1 minus the OOB score.",
+  "Prefer the model with the lower OOB error.",
+  "For classification, a common starting rule for max_features is the square root of the number of predictors.",
+  "Test several max_features values, plot OOB error against max_features, and select the value that minimizes OOB error without overfitting.",
+  "In the example, a max_features value around 4 was treated as appropriate."
+ ],
+ "20": [
+  "Fit a scikit-learn RandomForest with oob_score=True to compute an out-of-bag score available as model.oob_score_.",
+  "The out-of-bag error rate equals 1 - model.oob_score_.",
+  "Per-sample class vote percentages (OOB decision function) are available in model.oob_decision_function_.",
+  "OOB class predictions can be obtained by taking the argmax across classes of model.oob_decision_function_, e.g. np.argmax(model.oob_decision_function_, axis=1).",
+  "Impurity-based feature importances are provided in model.feature_importances_.",
+  "permutation_importance() computes feature importances by measuring the mean decrease in a chosen scoring metric (commonly accuracy) when features are permuted.",
+  "To inspect tree sizes, iterate over model.estimators_ and read each estimator's tree_.node_count (e.g. [tree.tree_.node_count for tree in model.estimators_]).",
+  "scikit-learn does not automatically retain error information for each intermediate number of trees, so you must loop and compute errors yourself to compare different ensemble sizes."
+ ],
+ "21": [
+  "In technical machine learning, \"bias\" refers to a basis for choosing one generalization over another beyond just matching the training data.",
+  "Some bias is necessary for a model to generalize to new cases.",
+  "Fairness concerns about bias refer to human, cognitive, or societal biases that become embedded in data and learned by algorithms.",
+  "Human or societal biases in data can create unfair outcomes for protected groups.",
+  "The course distinguishes multiple kinds of bias: statistical bias, conscious bias, cognitive bias, and engineering/model-building bias.",
+  "The course identifies data-quality problems\u2014such as noisy, imbalanced, mislabeled, or missing data\u2014as separate issues related to bias."
+ ],
+ "22": [
+  "Demographic parity requires that protected subgroups have the same proportion of positive outcomes (e.g., similar loan approval rates across races).",
+  "Demographic parity can be oversimplified because error rates may still differ across groups.",
+  "Equality of odds requires predictions to be conditionally independent of the protected class, meaning both true positive rates and false positive rates must be the same across protected groups (and across decision thresholds).",
+  "Equal opportunity focuses only on the positive class and requires the true positive rate to be equal for each protected class.",
+  "Achieving these fairness criteria often involves finding decision thresholds that satisfy the fairness equations, which can be difficult or infeasible."
+ ],
+ "23": [
+  "kNN uses distances between observations to determine nearest neighbors.",
+  "Numeric predictors should be scaled or normalized before applying kNN because unscaled features on larger numeric scales can dominate distance computations (e.g., Euclidean distance).",
+  "Categorical predictors must be converted to numeric representations (for example, one-hot encoding) before using kNN because kNN requires numeric inputs to compute distances.",
+  "Decision trees split on feature values using local decision rules and therefore typically require less preprocessing than distance-based methods like kNN.",
+  "Decision trees are generally insensitive to the scale of numeric features and do not require normalization for their splitting criteria.",
+  "Decision trees can conceptually handle both numeric and categorical features, though some implementations (for example, scikit-learn) may still require categorical features to be encoded numerically.",
+  "Class imbalance can bias both methods: kNN can be biased toward the majority class through majority voting, and decision trees can produce biased splits when some classes dominate, so class balancing may be needed."
+ ],
+ "24": [
+  "High accuracy can be misleading when the positive class is uncommon; in the bank example the positive signup rate is about 11.6%, so predicting the majority negative class can produce high apparent accuracy.",
+  "For kNN, prepare the data by handling missing values, normalizing numeric variables (because distances are scale-sensitive), encoding categorical variables, and splitting the data with stratification.",
+  "Tune the k hyperparameter on a separate tune/validation set rather than judging a single arbitrary k.",
+  "Evaluate models using a confusion matrix and class-focused metrics such as sensitivity/recall, specificity or false positive rate, precision, F1, and ROC/AUC.",
+  "Explore adjusting the classification threshold, because changing the probability cutoff alters false positives and false negatives and may be more important than overall accuracy."
+ ],
+ "25": [
+  "Increasing k in kNN changes the model because each prediction is based on more neighbor labels.",
+  "Larger k tends to smooth decision boundaries, reduce sensitivity to noisy points or mislabeled examples, and can improve generalization, while smaller k can capture finer structure.",
+  "Changing the classification threshold does not alter the fitted kNN neighbor search or vote counts; it only changes the cutoff used to assign the positive class from estimated class probabilities or scores.",
+  "Lowering the classification threshold increases the number of predicted positives, typically raising true positives and also raising false positives.",
+  "Raising the classification threshold decreases the number of predicted positives, typically lowering false positives and increasing false negatives.",
+  "These changes in predicted labels appear in the confusion matrix and affect derived metrics such as sensitivity/recall, specificity, false positive rate, precision, F1 score, and accuracy.",
+  "ROC curves summarize classifier performance across all thresholds and the AUC quantifies overall discrimination independent of a particular threshold."
+ ],
+ "26": [
+  "In k-nearest neighbors (kNN), k is the number of labeled neighbors that vote on a new point's class.",
+  "A small k in kNN captures fine structure but can overfit or react to noise.",
+  "A larger k in kNN produces smoother decision boundaries, is less sensitive to noisy labels, and may miss local structure.",
+  "Using an odd k in binary kNN helps avoid ties in voting.",
+  "The value of k in kNN can be chosen by tuning on validation data or by cross-validation.",
+  "In k-means, k is the number of clusters (centroids) to form in unlabeled data.",
+  "The k-means algorithm assigns each point to the closest centroid, recalculates centroids, and repeats until convergence.",
+  "To choose k for k-means, practitioners assess cluster quality with methods such as elbow plots (within-cluster sum of squares), variance explained, or silhouette scores, balancing separation with interpretability."
+ ],
+ "27": [
+  "kNN is a distance-based classifier, so preprocessing is central to its performance.",
+  "Numeric predictors should be normalized or scaled before using kNN.",
+  "Categorical predictors should be one-hot encoded for kNN so they can be used in distance calculations.",
+  "The tuning parameter k is adjusted for kNN; small k can capture fine structure but may overfit, while larger k smooths decision boundaries and is less sensitive to noise.",
+  "A random forest constructs many bootstrapped decision trees and samples subsets of features for each tree.",
+  "Random forest tuning typically focuses on number of trees, max_features (or mtry), sample size, and leaf/node size, and often uses out-of-bag error for assessment.",
+  "When the positive class is rare, overall accuracy can be misleading, so evaluate models with a confusion matrix, precision, recall/sensitivity, specificity, ROC/AUC, and threshold analysis to verify the model is detecting positives."
+ ],
+ "28": [
+  "High overall accuracy can be misleading when the positive class is rare or when different types of mistakes have different costs.",
+  "For kNN, select the value of k by tuning or cross-validation.",
+  "Larger k is less sensitive to noise and produces smoother decision boundaries, while smaller k captures finer structure but may overfit.",
+  "Because kNN uses majority vote, skewed class distributions can bias predictions toward the more common class.",
+  "After fitting a classifier, inspect the confusion matrix and metrics such as sensitivity/recall, specificity, and ROC/AUC, and consider adjusting the classification threshold.",
+  "To assess fairness, compute performance metrics or error rates separately for each protected group.",
+  "Demographic parity compares groups' positive prediction rates; equality of odds compares groups' true and false positive rates; equal opportunity compares groups' true positive rates.",
+  "Adjusting decision thresholds (including per-group thresholds) can sometimes help satisfy fairness criteria, but this may not always be feasible."
+ ],
+ "29": [
+  "Changing split criteria or tree depth changes the fitted decision tree model itself.",
+  "Decision tree construction uses recursive splitting to reduce impurity, with split criteria such as entropy/information gain or Gini.",
+  "Tree depth and pruning control the complexity of the learned tree.",
+  "Changing the classification threshold does not change the fitted tree; it only changes how predicted probabilities are converted into class labels.",
+  "Lowering the classification threshold causes the model to predict more positives, usually increasing true positives and false positives.",
+  "Raising the classification threshold causes the model to predict fewer positives, typically decreasing false positives and increasing false negatives.",
+  "A confusion matrix reports classification counts for a single chosen threshold, while an ROC curve summarizes performance across thresholds by plotting true positive rate versus false positive rate; AUC summarizes the model's ability to distinguish classes."
+ ],
+ "30": [
+  "The overall decision-tree workflow stays similar: data cleaning, preprocessing to make features usable by scikit-learn, splitting into train/tune/test, using cross-validation (e.g., GridSearchCV) for hyperparameter tuning (such as max_depth), inspecting variable importance, visualizing the tree, and evaluating on held-out data.",
+  "The primary changes when switching from classification to predicting a continuous target are the nature of the target variable and the evaluation metrics used.",
+  "For classification the target is encoded as discrete classes, you typically use stratified splitting/CV to preserve class proportions, and you evaluate with classification metrics like ROC AUC, recall, balanced accuracy, confusion matrices, and threshold adjustment.",
+  "For regression the target is continuous, you use a regressor such as DecisionTreeRegressor, and you evaluate with continuous-error metrics such as R\u00b2, RMSE (from mean squared error), and MAE.",
+  "Regression trees choose splits by minimizing squared error (sum of squared errors) rather than using class-impurity criteria like Gini impurity or entropy."
+ ],
+ "31": [
+  "A single decision tree makes greedy, local splits.",
+  "A single decision tree can overfit and be unstable, so small changes in the data can produce very different trees.",
+  "Overfitting and instability in a single tree are controlled via pruning or hyperparameters such as max depth, minimum samples per split/leaf, max leaf nodes, and cost-complexity alpha.",
+  "Those hyperparameters are typically selected with cross-validation and model performance is evaluated with metrics like ROC/AUC, recall, balanced accuracy, accuracy, and confusion matrices.",
+  "A random forest fits many trees on bootstrapped samples and on random subsets of features, then aggregates predictions by voting or averaging probabilities.",
+  "Bootstrapping and random feature selection in a random forest reduce variance and decorrelate the individual trees.",
+  "When tuning or monitoring a random forest you commonly adjust number of trees, max_features, sample size, leaf size/depth, and monitor out-of-bag error, confusion matrices, ROC/AUC, and class-probability thresholds."
+ ],
+ "32": [
+  "A single tree's importance values come from the specific best/pruned tree that was fit and reflect the reductions in error or impurity used by that one greedy tree.",
+  "Single decision trees can be unstable, so a small change in the data or a different pruning choice can change the tree structure and its importance ranking.",
+  "Random forest importance is computed from many trees fit to bootstrapped samples and to random subsets of features.",
+  "Impurity-based importance in a random forest is typically the average decrease in Gini impurity (or similar impurity measure) across nodes and trees.",
+  "Permutation importance measures a feature's importance by shuffling that feature and measuring the resulting change in model performance (for example, precision).",
+  "Different importance rankings can arise because single trees and random forests summarize different models and use different definitions of \"importance.\"",
+  "Importance rankings from a random forest are often more robust than those from a single tree.",
+  "A single decision tree's structure and splits are easier to visualize and explain than a random forest's aggregated model."
+ ],
+ "33": [
+  "Overall accuracy alone is insufficient for judging a decision tree because class imbalance can create biased trees that hide errors for minority classes.",
+  "Check class prevalence (positive-class rates) and use stratified train/tune/test splits.",
+  "Consider balancing the training data using over-sampling or under-sampling when appropriate.",
+  "Control overfitting with cross-validation and by tuning hyperparameters such as max depth, minimum samples per split/leaf, and cost-complexity pruning.",
+  "Evaluate models with confusion matrices, ROC/AUC, recall, and balanced accuracy rather than relying only on accuracy.",
+  "Assess fairness by reporting evaluation metrics separately for each protected group.",
+  "Demographic parity measures whether groups receive positive predictions at similar rates; equality of odds compares TPR and FPR across groups; equal opportunity compares true positive rates across groups.",
+  "Adjusting decision thresholds by group (threshold shifts) can help improve fairness but may be difficult or infeasible depending on the data."
+ ],
+ "34": [
+  "K-means is an unsupervised method that does not use target labels, so classification metrics like accuracy, F1, log loss, and ROC/AUC are not the primary way to judge clustering quality.",
+  "Clustering quality should be judged by whether similar points are close together and different clusters are well separated.",
+  "Clustering objectives include minimizing within-cluster distance and maximizing between-cluster distance.",
+  "Total variance explained and the elbow method can be used to evaluate clustering and help choose the number of clusters.",
+  "Silhouette scores are a metric for assessing clustering quality.",
+  "In the NBA task, player salary is a variable to examine after forming clusters to interpret under- or over-payment, rather than a target label for k-means clustering.",
+  "Variables should be scaled before applying k-means clustering.",
+  "If the problem is converted to a supervised classification task with known labels, evaluation shifts to comparing predictions to true labels using a confusion matrix and metrics such as accuracy, true positive/false positive rates, precision/recall/F1, and log loss or ROC/AUC when the model outputs probabilities."
+ ],
+ "35": [
+  "The number of trees and the number of features sampled at each split affect a random forest's bias-variance behavior.",
+  "Random forests use bootstrapped samples and random feature subsets to produce less-correlated trees, which reduces overfitting relative to a single decision tree.",
+  "A common tuning workflow compares out-of-bag (OOB) error across different numbers of trees and values of max_features, then retrains the selected model.",
+  "Final evaluation should report more than accuracy, including a confusion matrix and metrics such as precision, recall (true positive rate), false positive rate, F1, and ROC AUC when class probabilities are available.",
+  "The best model is not necessarily the one with the lowest OOB error; the test-set metrics should be chosen based on the problem and the relative costs of false positives and false negatives.",
+  "Feature importance and permutation importance can help explain which predictors contributed most to the model's predictions."
+ ],
+ "36": [
+  "K-means preprocessing should focus on making distances meaningful, so choose variables that define similarity and scale variables before clustering because k-means assigns points to the nearest centroid using distances.",
+  "Clustering quality can be evaluated with within-cluster sum of squares, total variance explained by clusters, the elbow method, and silhouette scores.",
+  "Regression trees do not require feature scaling because they make local greedy splits.",
+  "In Python, model features must be numeric, so categorical variables need to be encoded before fitting.",
+  "Missing values can be dropped or handled with imputation (preferably in a pipeline) before modeling.",
+  "Regression-tree evaluation is supervised: split data into train/tune/test, use cross-validation and grid search for hyperparameters (e.g., max depth), and judge performance with metrics such as RMSE, R-squared, and MAE on validation/test sets."
+ ],
+ "37": [
+  "Run k-means on the subset of numeric variables you want to cluster.",
+  "Select the number of clusters k using methods such as the elbow method, total variance explained, or silhouette scores.",
+  "Add the resulting k-means cluster labels back to the dataset as a categorical feature.",
+  "Compare a model (e.g., a decision tree) trained with the cluster feature to the same model trained without the cluster feature.",
+  "Use train/tune/test splits and compare out-of-sample performance rather than relying on training fit to judge whether clusters help.",
+  "Tune tree hyperparameters (for example max depth, minimum samples per leaf, and impurity controls) with cross-validation because trees can overfit and be unstable.",
+  "Evaluate tree performance with supervised metrics such as RMSE, R-squared, and MAE.",
+  "Remember that k-means is unsupervised and its intrinsic quality should also be assessed with cluster separation/cohesion metrics."
+ ],
+ "38": [
+  "For a single regression tree, feature importance is computed from the fitted tree and reflects how much each variable contributed to that tree's split decisions.",
+  "Single trees are easy to explain but are unstable: small changes in the training data can produce a different tree, especially when the tree overfits.",
+  "A random forest averages importance across many bootstrapped trees built using random subsets of features, producing importance estimates that are usually more stable.",
+  "Random-forest feature importance is often measured by mean decrease in impurity; permutation importance measures importance by how much model performance degrades when a feature's values are shuffled.",
+  "In Python, decision-tree implementations require numeric inputs, so categorical variables must be encoded and missing feature values typically must be imputed before fitting.",
+  "Applying encoding and imputation inside a pipeline (or inside each cross-validation fold) prevents data leakage and better matches how preprocessing would occur at prediction time."
+ ],
+ "39": [
+  "K-means cluster labels can be used as engineered features in supervised models.",
+  "To create such features, apply k-means to input variables without using the target, then add each observation's cluster assignment to a supervised model and compare performance with and without it.",
+  "A practical evaluation is to add k-means cluster assignments to a decision tree and compare confusion matrices to assess impact.",
+  "Random forest is a supervised method that builds many trees using bootstrapped samples and random subsets of features.",
+  "Random forests provide feature-importance measures, commonly via impurity decrease or via permutation importance.",
+  "Clustering may reveal latent structure that is useful for prediction, but its usefulness must be judged by whether including cluster features improves downstream model performance.",
+  "Random-forest feature-importance helps interpret which original predictors contributed most to the classification."
+ ],
+ "40": [
+  "K-means clustering evaluation focuses on whether the unsupervised structure is useful, i.e., clusters have low intra-cluster distance and high inter-cluster distance.",
+  "Common cluster-quality metrics include total variance explained, WCSS (within-cluster sum of squares) and the elbow method, and silhouette scores to choose k and judge cluster quality.",
+  "Clustering does not require labeled examples, although known party labels can be used afterward to help interpret cluster assignments.",
+  "Decision tree evaluation is supervised and typically uses a confusion matrix to compare predicted labels with actual party labels.",
+  "Fairness evaluation examines whether prediction errors or outcomes are distributed similarly across protected groups.",
+  "Fairness metrics include demographic parity, equality of odds, and equal opportunity, which rely on quantities like true positive rate and false positive rate (often considered across thresholds).",
+  "In summary, clustering quality assessments focus on structural cohesion and separation, while fairness assessments focus on unequal predictive outcomes across groups."
+ ],
+ "41": [
+  "A random forest builds many decision trees on bootstrapped samples and random subsets of features, then aggregates their predictions.",
+  "Random forests reduce overfitting and variance, improving prediction compared with a single decision tree.",
+  "Feature importance or permutation importance can help interpret which variables are influential in random forests.",
+  "Random forest algorithms do not remove human or societal bias present in the training data.",
+  "If historical data are imbalanced, mislabeled, missing, or reflect cognitive or social bias, models can learn and scale those biased patterns.",
+  "Bias mitigation can be applied at multiple lifecycle stages: before modeling (preprocessing like weighting or balancing), during modeling (using more interpretable or constrained approaches), and after modeling (evaluating whether errors and positive predictions are unfairly distributed across protected classes).",
+  "Human expertise and clear success metrics are necessary because fully automated decisions are risky."
+ ],
+ "42": [
+  "In k-means clustering, k is the number of clusters to discover in unlabeled data.",
+  "K-means assigns points to centroids and iteratively updates centroid positions until convergence/stability.",
+  "You can choose k in k-means using methods such as the elbow method, explained variance (variance explained), and silhouette scores.",
+  "In k-nearest neighbors (kNN), k is the number of nearby labeled examples that vote on the label for a new case.",
+  "Tune k in kNN with validation or cross-validation because very small k can overfit while larger k produces smoother decision boundaries.",
+  "Both k-means and kNN rely on distance calculations, so numeric features should be scaled/normalized and categorical variables handled appropriately.",
+  "Evaluate kNN classifiers using metrics beyond accuracy, for example confusion matrices, sensitivity/recall, specificity, ROC/AUC, and by examining threshold choices.",
+  "For fairness, compare positive rates and error rates across protected groups and consider fairness definitions like demographic parity, equality of odds, and equal opportunity; avoid deploying fully automated high-impact decisions without human review."
+ ],
+ "43": [
+  "For classification trees, split criteria usually optimize class purity measures such as Gini impurity, entropy, or information gain.",
+  "Classification model evaluation uses tools like a confusion matrix, ROC/AUC, recall, balanced accuracy, hit/error rates, and may require threshold adjustment.",
+  "For regression trees predicting loan amount, split criteria minimize squared error (SSE/MSE), and leaf predictions are the mean target value of the leaf.",
+  "Regression evaluation uses metrics such as RMSE, R-squared, and MAE.",
+  "Both types of trees require controlling overfitting via cross-validation and hyperparameter tuning (max depth, minimum samples per split/leaf, or pruning).",
+  "To assess fairness, compare outcomes and error rates across protected groups.",
+  "Demographic parity checks similarity of positive prediction rates; equality of odds requires similar true positive and false positive rates across groups; equal opportunity requires similar true positive rates for the positive class across groups."
+ ],
+ "44": [
+  "k-nearest neighbors requires careful preprocessing: numeric features must be normalized/scaled because distance calculations can be dominated by feature units, and categorical variables must be encoded.",
+  "The k hyperparameter should be selected using tuning/validation data, and class imbalance can bias kNN because majority voting favors the dominant class.",
+  "Decision trees are less sensitive to feature scaling and are easier to explain visually.",
+  "Decision trees can overfit or be unstable; you should tune pruning-related hyperparameters (e.g., max depth, minimum samples per split/leaf, cost-complexity) and be aware that class imbalance can also bias trees.",
+  "Accuracy alone is insufficient for assessing fairness; you should compare confusion-matrix rates separately for each protected group.",
+  "Demographic parity checks equality of positive prediction proportions across groups; equality of odds requires equal true positive rates and false positive rates across groups; equality of opportunity requires equal true positive rates across groups.",
+  "Adjusting decision thresholds can help address fairness metric differences but may not be feasible in practice; human review and clear operational limits are important complementary measures."
+ ],
+ "50": [
+  "The framework is intended to move beyond process maps that only describe steps in a workflow.",
+  "The framework defines four core areas of data science: Design, Systems, Analytics, and Value, plus a fifth category called Practice.",
+  "The Design area focuses on communication, representation, interfaces, and data products.",
+  "The Systems area focuses on infrastructure, programming, cloud, pipelines, and robustness.",
+  "The Analytics area covers statistical methods, machine learning, optimization, inference, prediction, and evaluation.",
+  "The Value area connects data science to ethics, public good, responsibility, and human impact.",
+  "The course covers all these areas but emphasizes Analytics, while also including systems work, design/presentation work, value/ethics topics, and final projects that function as Practice."
+ ],
+ "51": [
+  "The course is applied and lab-centered, emphasizing creative thinking rather than blindly implementing methods.",
+  "Students are expected to review short lectures and readings before class.",
+  "Class time is used for lab activities, usually team-oriented machine-learning assignments.",
+  "Collaboration with peers is encouraged, but lab submissions must be individual.",
+  "Grading is allocated as: quizzes 20%, labs 55%, and a final oral/project 25%.",
+  "Quizzes are short and occasional, and students have opportunities to improve their quiz scores.",
+  "Labs are stand-alone Jupyter notebooks that are evaluated by the TA.",
+  "The final project uses a dataset chosen by the group, requires annotated code and a report-style summary, students must explain their models, and students are expected to use GitHub and build a free-standing website (e.g., GitHub.io or MYST Book)."
+ ],
+ "52": [
+  "Sync your fork on GitHub so it has the instructor's latest changes.",
+  "Update your local clone after syncing your fork.",
+  "If you have uncommitted local edits that might conflict, run git stash to temporarily save them and return the working directory to a clean state.",
+  "Run git pull to bring in the new files from the remote.",
+  "When you are ready to restore your edits, run git stash pop.",
+  "To avoid conflicts in the future, rename class files or create separate files for your notes.",
+  "If a merge problem happens, it can still be fixed without losing work."
+ ],
+ "53": [
+  "Fork the repository on GitHub to create your own copy on your account.",
+  "Create a new Codespace from your forked repository.",
+  "Open local Visual Studio Code and use the Codespaces extension to open that Codespace.",
+  "Open a Python script, notebook, or IPython file in the Codespace and load a dataset.",
+  "Install a VS Code extension that provides a data-viewing interface and add that extension to the devcontainer.json via the Dev Container menu.",
+  "Saving changes to devcontainer.json after adding the extension will trigger a dev container rebuild.",
+  "Install the plotly package in the Codespace terminal, record its installed version, add plotly to the requirements file using terminal commands, and reload the requirements document."
+ ],
+ "54": [
+  "A Python implementation is: def range_plus_100_div_10(x): return (max(x)-min(x)+100)/10.",
+  "For x = [1,2,3,4,5,6,7,8,9,10], the range is 10 - 1 = 9.",
+  "For that input the calculation is (9 + 100) / 10 = 10.9.",
+  "The function returns 10.9 when called with x = [1,2,3,4,5,6,7,8,9,10]."
+ ],
+ "55": [
+  "The course maps dplyr verbs to pandas equivalents: filter() -> query(), arrange() -> sort_values(), select() -> loc[], mutate() -> assign(), summarize() -> describe(), and group_by() -> groupby().",
+  "In pandas, methods are called on the DataFrame object (object-oriented), for example df.assign() or df.sort_values().",
+  "With .loc[], the indexing order is rows first, then columns.",
+  "When using df.assign() to create a new variable from existing columns, you must explicitly reference those columns (for example df.col or df['col']).",
+  "R's mutate() lets you refer to columns without explicitly prefixing them with the data frame name, unlike pandas assign().",
+  "Python method chaining typically uses sequential DataFrame method calls, for example df.assign().query().sort_values()."
+ ],
+ "56": [
+  "After grouping by rank, the grouped object could be used to calculate summary statistics.",
+  "The .assign() method was not applied directly to the grouped DataFrame.",
+  "Assigning summary columns back onto the original admissions DataFrame retained the original columns and produced many irrelevant rows or NaN values.",
+  "Creating an empty DataFrame before adding summaries produced output that contained only the desired summary rows.",
+  "The final function grouped the data by rank and created columns for total admitted students, total students in each rank, and mean GPA.",
+  "The final function computed ave_admit as admitted divided by total students and sorted the results by mean GPA in descending order."
+ ],
+ "57": [
+  "A good ML task has well-defined inputs and outputs, sufficient input-output data, clear goals and feedback metrics, limited need for broad background reasoning, tolerance for some error, and an input-output relationship that does not change too rapidly without retraining.",
+  "For forecasting attorney leads, the model output could be future lead volume.",
+  "Relevant inputs for that problem include media spend and placements, time, geography, law type, channel, and call data.",
+  "The attorney-lead forecasting problem suits ML when the firm has historical advertising and call data and wants forecasts one to four weeks ahead.",
+  "The company should use a business metric beyond model accuracy, such as whether spend decisions, pricing, inventory management, or pay-per-lead performance improve.",
+  "The company should monitor changing markets and lead patterns over time to detect when retraining or model changes are needed."
+ ],
+ "58": [
+  "Splitting the dataset separates the data used to fit the model from data used to evaluate performance on unseen examples.",
+  "In the example, 70% of the data is used for training and the remaining 30% is split into test and validation sets.",
+  "The model is trained on the feature columns after removing the class label, and the class column is used as the target labels.",
+  "Stratifying by flower class preserves the class distribution across splits, preventing any subset from having too many or too few examples of a class.",
+  "Comparing predicted-versus-true class counts and inspecting the confusion matrix shows whether the classifier assigns observations to the correct iris classes and where it makes errors."
+ ],
+ "59": [
+  "Define the problem as helping districts choose K-12 math software that fits their needs and reduces wasted purchases.",
+  "Identify the project scope and specify the recommendation goal or target the team is trying to learn.",
+  "Consider model approaches such as recommender systems using clustering, collaborative filtering, or hybrid methods.",
+  "Establish evaluation criteria and an independent business metric to judge model performance and business impact.",
+  "Define success beyond recommendation accuracy to include outcomes like improved student performance, teacher satisfaction, and long-term cost savings.",
+  "Document data characteristics and concerns: the dataset contains 1,500 survey responses across 30 districts and may exhibit response bias, noisy Likert-scale interpretations, a small sample size, and limited regional representation.",
+  "Plan for human validation and feedback loops to vet recommendations and incorporate real-world feedback."
+ ],
+ "60": [
+  "Start by inspecting the dataframe with functions like info() to see column types and non-null counts.",
+  "Use isna() and notna() to identify exactly where values are missing in the dataframe.",
+  "Before deleting anything, test whether the pattern of missingness is random or structured.",
+  "Distinguish MCAR (missing completely at random) from MNAR (missing not at random).",
+  "If missingness shows a pattern (is not random), adopt a specific handling strategy rather than blindly deleting data.",
+  "As a heuristic, variables with about more than 5\u201310% missing values should usually be deleted or imputed.",
+  "Select rows that have no missing values using x.loc[x.notna().all(axis='columns')].",
+  "Drop columns that have more than ~10% missing values using dropna(thresh=number_of_rows * 0.9, axis=1)."
+ ],
+ "61": [
+  "After loading the dataset, define the prediction question, specify the target variable, and select an independent business metric to evaluate the model.",
+  "Preprocess the data by correcting variable types/classes, collapsing categorical levels with many small groups, normalizing continuous variables, one-hot encoding categorical variables, dropping unneeded variables, and creating the target variable if needed.",
+  "Calculate the target prevalence, defined as the proportion of observations in the positive class.",
+  "Use the target prevalence as a baseline that the model should improve on.",
+  "Partition the data into training, tuning (validation), and test sets.",
+  "Use the training set to build the model, the tuning set to evaluate and select model variations, and keep the test set for final evaluation.",
+  "Use stratified sampling on the target when splitting so class proportions remain similar across partitions."
+ ],
+ "62": [
+  "Look for the API root, the endpoint for the type of data you need, available parameters, examples, and whether authentication or an access key is required.",
+  "A full request usually combines the root URL, the endpoint, parameter values, and possibly an access key.",
+  "In Python, you can fetch API data using requests.get() with the endpoint URL and a parameter dictionary.",
+  "A successful HTTP API response commonly has status code 200.",
+  "APIs commonly return data in JSON format.",
+  "You can convert a JSON response into Python objects by passing the response text to json.loads().",
+  "If the JSON is arranged as a list of rows (e.g., a list of lists), you can create a dataframe with pd.DataFrame(data_rows) and use the first row as column names.",
+  "If an access key is needed, keep it out of source code (for example, store it in a .env file and load it with dotenv and os.getenv())."
+ ],
+ "63": [
+  "Starting with one feature makes a regression model easy to visualize and interpret.",
+  "A single-feature model may miss important information relevant to price.",
+  "Adding mileage yields a multiple linear regression where year and mileage each explain car value while holding the other constant.",
+  "Adding brand introduces categorical information typically encoded via one-hot encoding, which can improve prediction accuracy.",
+  "To compare models fairly, use the same train/test split, fit models only on the training data, and evaluate predictions on an unseen test set.",
+  "Compare models using metrics such as MAE, RMSE, and R\u00b2.",
+  "Lower MAE/RMSE indicates smaller dollar errors and is better, while higher R\u00b2 indicates more variance explained and is better.",
+  "Using a preprocessing pipeline ensures categorical preprocessing is learned only from training data and helps prevent data leakage."
+ ],
+ "64": [
+  "If you fit a regression with a single categorical variable and no intercept, you can include dummy variables for all boroughs.",
+  "In a no-intercept model, each borough dummy coefficient equals that borough's mean price.",
+  "If you include an intercept in the regression, you must omit one dummy category to avoid the dummy variable trap.",
+  "Including all dummies together with an intercept creates perfect multicollinearity.",
+  "In the intercept model, the intercept equals the mean price of the omitted reference borough.",
+  "In the intercept model, each included borough dummy coefficient equals that borough's mean price minus the reference borough's mean price.",
+  "To recover a borough's group mean from an intercept model, add that borough's dummy coefficient to the intercept."
+ ],
+ "65": [
+  "Logs are often used when relationships between variables are nonlinear or when variables are highly right-skewed.",
+  "In a linear-log model (Y unlogged, X logged), the regression coefficient equals the expected change in Y when log(X) increases by 1.",
+  "In a linear-log model, multiplying X by e (the base of natural logs) changes expected Y by \u03b2.",
+  "In a linear-log model, a p% increase in X changes expected Y by \u03b2\u00b7log((100 + p)/100).",
+  "In a log-linear model (log(Y) as outcome), a one-unit increase in X multiplies expected Y by e^\u03b2.",
+  "In a log-linear model, for small \u03b2, 100\u03b2 approximates the percent change in Y from a one-unit increase in X.",
+  "In a log-log model (both Y and X logged), \u03b2 is an elasticity: it gives the expected percent change in Y for a one-percent change in X."
+ ],
+ "66": [
+  "Logistic regression is a generalized linear model because its response variable is binary/binomial rather than normally distributed.",
+  "Generalized linear models connect predictors to the expected response through a link function.",
+  "Logistic regression models the log-odds (logit) of the event as a linear combination of the features.",
+  "The sigmoid (inverse-logit) function converts the modeled linear score into a probability between 0 and 1.",
+  "In logistic regression the dependent variable does not need to be normally distributed.",
+  "Logistic regression does not require homogeneity of variance (constant variance of the response across predictors).",
+  "Parameters in logistic regression are estimated by maximum likelihood rather than by ordinary least squares.",
+  "The linearity assumption in logistic regression applies to the transformed response (the log-odds), not to the raw binary outcome."
+ ],
+ "67": [
+  "A trained logistic regression model outputs predicted probabilities for the outcome (e.g., the probability that the outcome equals 1).",
+  "Predicted probabilities are converted into class predictions using a decision threshold.",
+  "A common default decision threshold is 0.5, but the threshold can be adjusted when false positives and false negatives have different costs.",
+  "Logistic regression coefficients represent changes in the log-odds of the outcome.",
+  "Exponentiating logistic regression coefficients produces odds ratios, which are often easier to explain.",
+  "Model performance should be evaluated with classification metrics (e.g., confusion matrix, accuracy, precision, recall, F1-score, ROC/AUC) rather than regression metrics.",
+  "Additional model-fit and comparison tools for logistic regression include residual variance, the Hosmer\u2013Lemeshow test, pseudo-R\u00b2, and comparing AIC across models (lower AIC indicates a better model)."
+ ],
+ "68": [
+  "PCA is sensitive to feature scaling because features with larger numerical scales can dominate the directions of maximum variance.",
+  "Standardizing gives each feature mean 0 and unit variance.",
+  "Standardizing causes features to contribute more equally to the PCA solution.",
+  "After standardization, PCA computes the covariance matrix of the data.",
+  "PCA obtains the eigenvalues and eigenvectors of the covariance matrix.",
+  "PCA sorts the eigenvectors by decreasing eigenvalue, selects the top components, and projects the standardized data onto those selected eigenvectors.",
+  "The eigenvectors define the principal component directions and the eigenvalues indicate how much variance each direction explains."
+ ],
+ "69": [
+  "The first two principal components of the Iris dataset capture about 95% of the total variance.",
+  "PC1 has positive loadings on all four features, with especially large contributions from petal length and petal width, and thus represents overall flower size.",
+  "PC2 contrasts sepal length and sepal width, capturing shape variation between those sepal dimensions.",
+  "To verify a NumPy PCA matches scikit-learn, compare the explained variance ratios of the first two components and check they are numerically close.",
+  "Compare the principal component vectors between implementations up to sign, because an eigenvector and its negative represent the same direction so components may be flipped in sign."
+ ],
+ "70": [
+  "The notebook should walk through the project step by step.",
+  "The notebook should state a discrete data-driven question.",
+  "The notebook should provide background on the data and explain why the question matters.",
+  "The notebook should include exploratory data analysis with summary statistics and graphs tied to the question.",
+  "The methods section should explain which techniques were used, why they fit the question, and show training/tuning results.",
+  "The evaluation section should use appropriate metrics and interpret them relative to the question, ideally as the testing phase.",
+  "The conclusion should connect model results back to the question and discuss limitations.",
+  "A strong notebook should document the process throughout, avoid unnecessary complexity, and present a coherent narrative rather than disconnected plots."
+ ],
+ "71": [
+  "The final project evaluation includes both an oral component and submitted documentation/materials.",
+  "The rubric allocates 60% of the project grade to the oral component and 40% to documentation and quality of materials.",
+  "The syllabus weights the entire final project as 25% of the overall course grade, so the 60/40 split is a within-project split rather than 60% of the course grade.",
+  "There is a peer collaboration evaluation that can penalize students judged not to have contributed.",
+  "A student judged by peers as not contributing could lose up to two full letter grades.",
+  "The oral presentation should cover the method selected, how and why it was used, how the problem connects to the method and conclusions, and how the model was evaluated.",
+  "Presentation slots are 15 minutes total, with 12 minutes for questions and 3 minutes for instructors to take notes."
+ ],
+ "72": [
+  "Early project planning should define the business problem, scope, target variable, evaluation approach, and an independent business metric.",
+  "Converting a continuous cereal rating into a \"top-rated\" binary label turns the task into classification.",
+  "The business metric should be distinct from model performance (for example, whether predicted high-rated cereals increase sales).",
+  "Data preprocessing choices should be driven by the chosen target, model type, evaluation method, and business metric.",
+  "Preprocessing should include checking and correcting variable types, collapsing small categorical groups, normalizing numeric variables, and one-hot encoding categorical variables.",
+  "Drop unusable or leaking fields (for example product name and the original continuous rating) during preprocessing.",
+  "Compute the prevalence of the positive class as a baseline and split the data into train/tune/test sets.",
+  "Use stratified sampling when splitting to preserve the target class proportions for meaningful evaluation."
+ ],
+ "73": [
+  "Define the target variable (the category to predict) and the feature variables used to predict it.",
+  "Use pandas .info() to check dataset structure and data types and .describe() to get numeric summaries.",
+  "Use pandas methods like .query(), .loc[], .assign(), and .groupby() to filter/select rows and columns, create or transform variables, and summarize patterns by class.",
+  "Convert categorical variables to appropriate types when needed and document preprocessing choices.",
+  "Split the data into training, test, and optionally validation sets; stratify the split by class to preserve class balance.",
+  "Train classifiers using only the feature columns, keeping the target variable separate from training inputs.",
+  "Evaluate models on held-out data using predictions and performance measures such as a confusion matrix, and also consider a business/value metric independent of the algorithm."
+ ],
+ "74": [
+  "Standardize the predictors, apply PCA to obtain uncorrelated principal components, choose enough components to retain a desired amount of variance, and train logistic regression on those components.",
+  "Applying PCA before logistic regression can reduce dimensionality, computational cost, redundancy, noise, and multicollinearity.",
+  "Multicollinearity matters because logistic regression models the log-odds as a linear function of its inputs, so highly correlated features can make coefficient estimates unstable.",
+  "Using principal components reduces interpretability because logistic regression coefficients then describe effects of linear combinations of the original predictors rather than the original variables themselves.",
+  "PCA is unsupervised and therefore preserves variance in the predictor matrix X rather than directly optimizing components for class separation.",
+  "Model performance should be evaluated with classification metrics such as the confusion matrix, accuracy, precision, recall, F1, ROC/AUC, and by considering threshold choice."
+ ],
+ "75": [
+  "Ordinary least squares linear regression fits a single equation to the whole dataset by choosing coefficients that minimize the sum of squared residuals.",
+  "Each coefficient in an OLS linear regression is interpretable as the effect of the corresponding feature on the target (holding other features constant).",
+  "Categorical predictors must be one-hot encoded and one column should be dropped (e.g., OneHotEncoder(drop='first')) when the linear model includes an intercept.",
+  "A regression tree fits the data by greedily splitting nodes, at each node choosing the split that minimizes the sum of squared error, and predicting the average target value of observations in each leaf.",
+  "Because trees make local greedy decisions, the course labs state that tree-based regressors do not require feature scaling.",
+  "Both linear regression and regression trees are evaluated on held-out data with regression metrics; the course uses RMSE (via mean_squared_error), MAE, and R\u00b2."
+ ],
+ "76": [
+  "Random Forest modeling involves prediction, model training, hyperparameter tuning, and evaluation.",
+  "A Random Forest builds many decision trees from bootstrapped samples and random subsets of features and aggregates their predictions (e.g., by voting or averaging).",
+  "Common hyperparameters to tune for Random Forests include number of trees, number of features considered at each split, and sample size used for bootstrapping.",
+  "Common evaluation metrics for classification Random Forests include out-of-bag (OOB) error, confusion matrix, precision, recall, accuracy, and ROC/AUC, and these should be compared to a baseline or original model.",
+  "Predicting individuals' income has ethical and societal implications, so model selection and error trade-offs should be justified rather than optimized blindly.",
+  "Clear communication of results can use plots, feature-importance visualizations, density plots, LIME explanations, and a final presentation.",
+  "Systems and reproducibility concerns are addressed by using tooling such as Python and reproducible notebooks.",
+  "Applied practice ties Analytics, Design, Systems, and Value together through interpretation and supported conclusions."
+ ],
+ "77": [
+  "Define the business problem, the target and feature variables, and an independent business-value metric before modeling.",
+  "When using kNN for classification, the target should be a categorical label and the task is prediction rather than causal explanation.",
+  "In preprocessing, handle missing data, examine class prevalence as a baseline, and one-hot encode categorical variables.",
+  "Scale or normalize numeric features because kNN uses distance metrics and unscaled units can dominate neighbor selection.",
+  "Split data into stratified training, validation/tuning, and test sets to preserve class balance for training and unbiased evaluation.",
+  "Treat k as a hyperparameter to tune: smaller k can overfit noise and capture fine structure, while larger k smooths decision boundaries and can improve generalization.",
+  "Evaluate with a confusion matrix and metrics like sensitivity and specificity instead of accuracy alone, and adjust classification thresholds according to acceptable risk."
+ ],
+ "78": [
+  "pandas does not have R-style factors; the closest equivalent in pandas is the 'category' dtype.",
+  "Data preparation includes correcting variable types because columns read as numbers or strings may actually represent categorical variables.",
+  "In the cereal example, columns 1, 2, 11, and 12 are converted to category with .iloc[:, [1,2,11,12]].astype('category').",
+  "Levels (categories) with few observations are collapsed (for example, manufacturer is reduced to a few groups) after checking counts.",
+  "Checking counts is done with .value_counts(), which is the pandas equivalent of R's table().",
+  ".Collapsing sparse levels before one-hot encoding prevents creation of many sparse dummy columns.",
+  ".info() shows each column's data type and is the pandas equivalent of R's str().",
+  ".describe() summarizes numeric columns."
+ ],
+ "79": [
+  "Define the business question, target variable, features, and an independent business-value metric, because model accuracy alone may not indicate business value.",
+  "In data preparation check for missing values, verify variable types, and measure class prevalence/baseline.",
+  "Use stratified train/tune/test splits so the minority class is represented in each split.",
+  "Decision trees are suitable for supervised classification, require relatively little preprocessing, but categorical variables must be encoded for sklearn implementations.",
+  "Tune hyperparameters (e.g., max depth or cost-complexity pruning) with cross-validation to reduce overfitting.",
+  "For imbalanced targets evaluate models using metrics such as ROC AUC, recall, balanced accuracy, and confusion matrices rather than relying solely on raw accuracy.",
+  "Because classifier outputs are probabilities, adjust the decision threshold according to business risk trade-offs."
+ ],
+ "80": [
+  "A standard regression pipeline includes cleaning and exploring the data, transforming categorical features (e.g., one-hot encoding), splitting into train and test sets, fitting the model, making predictions, and evaluating on unseen test data using metrics such as RMSE, MAE, and R\u00b2.",
+  "Inspect residuals because regression errors are the differences between actual and predicted values.",
+  "For fairness, aggregate accuracy or overall performance is not sufficient; you should compare the distribution and magnitude of prediction errors across protected groups (e.g., race or gender).",
+  "One fairness definition presented is that treatment is fair when prediction errors are similar across protected groups.",
+  "Training data can reflect societal or cognitive bias, which can produce biased model predictions.",
+  "Bias mitigation can be applied before modeling (e.g., reweighting or balancing data), during modeling (e.g., favoring interpretable approaches rather than optimizing only for accuracy), and after modeling (e.g., reviewing whether predictions or errors are unfairly distributed)."
+ ],
+ "81": [
+  "Define the target and feature variables and ensure each predictor has the correct variable type.",
+  "Collapse sparse levels in categorical predictors when appropriate.",
+  "One-hot encode categorical predictors before modeling.",
+  "Scale or normalize numeric predictors because kNN uses distance calculations sensitive to feature scale.",
+  "Check for missing-data patterns and then drop or impute missing values as appropriate.",
+  "Compute class prevalence to provide a baseline for accuracy, especially when classes are imbalanced.",
+  "Split the data into stratified training, tuning (validation), and test sets so class proportions are preserved, and train on training data while evaluating on unseen tune/test sets.",
+  "Use predicted probabilities for ROC/AUC and log loss and use class predictions for confusion-matrix metrics like accuracy and F1; changing the classification threshold changes TP/FP/TN/FN, so choose metrics based on the relative costs of false positives vs false negatives and on probability uncertainty."
+ ],
+ "82": [
+  "PCA transforms standardized features into uncorrelated principal components.",
+  "PCA can reduce dimensionality and remove redundancy by retaining most variance; practitioners often select components to reach an 80\u201395% cumulative variance threshold.",
+  "PCA is unsupervised and does not use the target variable.",
+  "PCA components are linear combinations of original features and are harder to interpret in terms of the original features.",
+  "Random forests introduce randomness by bootstrapping rows and by sampling subsets of features at each split, which helps reduce overfitting and variance.",
+  "Random forests provide interpretation and evaluation tools such as feature importances, permutation importance, out-of-bag (OOB) error, confusion matrices, ROC curves, and AUC, and you can evaluate whether PCA helped by comparing OOB error and test-set metrics (confusion matrix, precision/recall/accuracy, ROC/AUC).",
+  "Applying PCA before a random forest can help computationally and can be helpful when inputs are highly correlated.",
+  "Applying PCA before a random forest makes original-feature importance and explanations less direct."
+ ],
+ "83": [
+  "Use DataFrame.info() to inspect column names and data types.",
+  "Treat categorical variables (e.g., school rank) as categorical rather than numeric.",
+  "Define X (predictors) and y (binary target) using pandas selection tools such as .loc[] or column lists; use .assign() to create or transform variables if needed.",
+  "Split the dataset into training and test sets.",
+  "Scale numeric features when they are on different ranges because scaling helps optimization and makes features comparable.",
+  "Fit a LogisticRegression model and obtain predicted probabilities and predicted class labels.",
+  "Evaluate the classifier using classification metrics and tools such as confusion matrix, accuracy, precision, recall, F1-score, and ROC/AUC rather than ordinary linear-regression diagnostics."
+ ],
+ "84": [
+  "Logistic regression models the log-odds of a binary outcome as a linear function of the features, making it interpretable but imposing a linearity assumption in the logit.",
+  "A random forest aggregates many decision trees built on bootstrapped samples and random subsets of features.",
+  "Because of that aggregation and randomness, random forests can capture complex non-linear patterns and reduce overfitting compared with a single parametric model.",
+  "To compare models fairly, use the same train/test split and compare their predicted probabilities rather than just class labels.",
+  "Evaluate predictive performance using confusion-matrix metrics (e.g., accuracy, precision, recall) and by comparing ROC curves and AUC computed from the predicted probabilities.",
+  "For a random forest, you can also use out-of-bag error as an internal estimate of generalization error and assess feature importance (including permutation importance)."
+ ],
+ "85": [
+  "k-nearest neighbors (kNN) is a nonparametric, memory-based (lazy) method that predicts a point's class from nearby training examples using a distance metric and majority vote.",
+  "kNN requires scaling or normalizing numeric features because the distance metric is sensitive to feature scales.",
+  "kNN can learn complex decision boundaries but prediction can be slow and performance degrades in high-dimensional data.",
+  "Logistic regression models the probability of the positive class using a logistic (sigmoid) function and assumes a linear relationship between features and the log-odds.",
+  "Logistic regression is more interpretable than kNN because its coefficients map to changes in log-odds and can be expressed as odds ratios.",
+  "For both methods, categorical variables must be encoded numerically before modeling.",
+  "When classes are imbalanced, evaluation should not rely solely on accuracy; use confusion-matrix-derived metrics such as recall/sensitivity, specificity, precision, and F1, and summary measures like ROC AUC.",
+  "Choose or adjust the decision/probability threshold based on the relative costs of false positives versus false negatives."
+ ],
+ "86": [
+  "Frame a discrete data-driven question and explain the dataset and background.",
+  "Use exploratory data analysis to focus on variables relevant to the question.",
+  "Describe the chosen classification method and justify why it fits the task.",
+  "Report classification evaluation metrics tied to the question, including confusion-matrix results, ROC/AUC, true positive rate, false positive rate, and effects of threshold choice.",
+  "If the data include protected classes, perform a fairness assessment by comparing outcomes and error rates across groups rather than relying only on overall accuracy.",
+  "Use fairness criteria such as demographic parity (similar positive prediction rates across groups), equality of odds (matching TPR and FPR across groups), and equality of opportunity (matching TPR for the positive class across groups).",
+  "In conclusions, state what the model supports and its limitations, whether fairness issues affect deployment, and discuss limits of fully automated decisions and possible mitigations such as preprocessing, threshold changes, and future work."
+ ],
+ "87": [
+  "kNN classifies points based on distance to nearest training points.",
+  "In high-dimensional data the distance to the nearest and farthest neighbor becomes similar (the curse of dimensionality) and kNN prediction becomes computationally expensive.",
+  "kNN often works best with about 25 or fewer dimensions.",
+  "PCA transforms many, possibly correlated features into a smaller set of uncorrelated principal components that retain as much variance as possible, with the number of components chosen using cumulative variance explained.",
+  "Using PCA components reduces the number of dimensions over which kNN must compute distances, helping kNN perform better in high dimensions.",
+  "Both kNN and PCA are sensitive to the scale of features.",
+  "Before applying kNN numeric features should be normalized (e.g., Min\u2013Max), and before applying PCA features should be standardized to mean 0 and standard deviation 1."
+ ],
+ "88": [
+  "Regression trees do not require feature scaling because they make local greedy splits based on variables and split points that minimize squared error.",
+  "Regression trees are interpretable via their split rules and variable-importance measures.",
+  "Regression trees can overfit, so depth, leaf size, or related hyperparameters should be tuned with cross-validation.",
+  "Regression-tree performance should be evaluated with metrics such as RMSE, R\u00b2, and MAE.",
+  "PCA is useful when predictors are correlated or high-dimensional because it forms orthogonal linear combinations (principal components) that capture most variance and can reduce redundancy, noise, computational cost, and potentially overfitting.",
+  "PCA is an unsupervised transformation that does not use the target, and principal components are harder to interpret than the original variables.",
+  "If using PCA, it must be fit inside the training/CV pipeline, and the number of components should be evaluated/tuned alongside tree hyperparameters."
+ ],
+ "89": [
+  "The project is primarily Analytics because it involves prediction, feature engineering, model training, hyperparameter search, and evaluation.",
+  "The project also engages Systems through working environment setup, data handling, and producing reproducible code.",
+  "The project engages Design by requiring communication of results, visualization/interpretation of the tree, and potentially creating a presentation or website.",
+  "The project touches Value by requiring selection of evaluation criteria, consideration of how the model will be used, and avoiding over-promising.",
+  "A robust decision-tree workflow includes cleaning missing data, ensuring variables have appropriate types, and collapsing categories when useful.",
+  "The workflow should check the base rate, split data into train/tune/test sets, and tune parameters (e.g., max depth or pruning) with cross-validation and grid search.",
+  "Model evaluation should use metrics such as ROC/AUC, recall, balanced accuracy, accuracy, and confusion matrices; variable importance and the tree structure can help explain recommendations to nontechnical stakeholders."
+ ],
+ "90": [
+  "Logistic regression computes a linear combination of features and passes it through the sigmoid function, producing a probability between 0 and 1 that a case is in the positive class; the sigmoid equals 0.5 when the linear term is 0.",
+  "A classification threshold (50% by default) converts predicted probabilities into class labels.",
+  "Those class labels populate the confusion matrix (true positives, false positives, true negatives, false negatives).",
+  "Threshold-dependent metrics such as accuracy, true positive rate (sensitivity), false positive rate, and F1 score are computed from the confusion matrix.",
+  "Changing the classification threshold changes those metrics; for example, a threshold of 0 predicts every case as positive.",
+  "ROC/AUC evaluates predicted probabilities across all thresholds by plotting TPR against FPR and summarizing performance with the area under that curve.",
+  "Log loss (cross-entropy) evaluates the predicted probabilities directly and penalizes confident incorrect predictions."
+ ],
+ "91": [
+  "Start by defining the target and feature variables and checking each variable's data type.",
+  "Handle missing data and consider collapsing sparse categorical levels before modeling.",
+  "Split the data into separate train, validation (tune), and test sets so training, hyperparameter tuning, and final evaluation are done on distinct partitions.",
+  "For regression trees, evaluate performance with regression metrics such as RMSE, MAE, and R\u00b2 rather than classification metrics.",
+  "Decision trees do not require feature scaling because they make local, threshold-based split decisions.",
+  "In scikit-learn, all predictors must be numeric, so categorical features need to be encoded before fitting.",
+  "Missing feature values can be dropped or imputed; if imputing, perform imputation and encoding inside a pipeline or ColumnTransformer so preprocessing occurs within each cross-validation fold.",
+  "Tune tree hyperparameters (for example max_depth) to control overfitting."
+ ],
+ "92": [
+  "Neither PCA nor k-means uses a target variable.",
+  "PCA addresses dimensionality reduction by finding new uncorrelated axes (principal components) ordered by the variance they capture.",
+  "A principal component's variance explained equals its eigenvalue divided by the sum of all eigenvalues, and the cumulative variance explained guides how many components to retain.",
+  "K-means addresses which observations group together by assigning points to k clusters around centroids based on distances (similarity).",
+  "K-means' variance explained is the between-cluster sum of squares divided by the total sum of squares, i.e. the proportion of total variation accounted for by the cluster assignment.",
+  "K-means' variance explained is commonly used with the elbow method to compare and choose values of k.",
+  "Because both methods rely on variances or distances across features, variables are typically standardized (scaled) before PCA and before clustering."
+ ],
+ "93": [
+  "The final project's stated purpose is to answer a data-driven question by deploying the data science lifecycle.",
+  "The course's data science lifecycle has four phases separated by gate reviews: Idea Development, Data Preparation and Problem Exploration, Solution Development, and Solution Deployment.",
+  "Idea Development is defined to include the question, the target variable, and an independent business metric.",
+  "Solution Development is defined to include models, tuning, and evaluation.",
+  "The final project asks students to frame a question, explain the data and background, explore the data, describe and justify the chosen method, evaluate the model, and draw conclusions.",
+  "The course framework describes data science as four areas \u2014 Design, Systems, Analytics, and Value \u2014 combined in Practice rather than as a simple pipeline.",
+  "Most of the project's modeling work corresponds to the Analytics area.",
+  "The project engages Systems (code and data maintained in a GitHub repository), Design (communicating results such as an oral presentation), and Value (reasoning about what the results mean)."
+ ],
+ "94": [
+  "Use regression when the target variable is continuous (e.g., price or dollar amount).",
+  "Use classification when the target variable is categorical or binary (e.g., whether an event happens).",
+  "In both regression and classification projects, you should define features, split data into training and test sets, train the model on the training set, and evaluate on unseen test data.",
+  "Linear regression models produce numeric predictions and are commonly evaluated with MAE, MSE, RMSE, and R\u00b2.",
+  "RMSE has the same units as the target variable, and R\u00b2 measures the proportion of variance in the target explained by the model.",
+  "Classification models often output probabilities that are converted into class labels using a decision threshold.",
+  "Classification evaluation metrics include confusion-matrix measures (accuracy, true/false positive rates, precision, recall, F1), area under the ROC curve (AUC), and log loss.",
+  "You should define an independent business success metric (e.g., revenue, conversion rate, reduced risk) because statistical model performance does not automatically equal business value."
+ ]
+}

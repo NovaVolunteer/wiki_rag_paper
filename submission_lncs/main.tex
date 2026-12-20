@@ -1,0 +1,232 @@
+% Anonymous review version in Springer LNCS format.
+% AIED 2027 main track: 14 pages including references.
+% Condensed from ../arxiv_tar/main.tex, which is the full named version.
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\renewcommand\UrlFont{\rmfamily}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+
+\title{LLM-Compiled Wiki vs.\ Vector RAG for Classroom Question Answering}
+\titlerunning{LLM-Compiled Wiki vs.\ Vector RAG}
+\author{Anonymous Author(s)}
+\authorrunning{Anonymous Author(s)}
+\institute{Affiliation withheld for anonymous review}
+
+\maketitle
+
+\begin{abstract}
+Course-specific AI tutors depend on grounding in vetted course materials, usually through vector retrieval-augmented generation (RAG). We compare a vector RAG pipeline with an alternative that compiles the same materials into a linked wiki at ingest and lets the model navigate it at question time. The corpus is one full undergraduate machine learning course (81 documents, about 235k tokens). Five conditions (closed book, RAG retrieval, wiki navigation, and each corpus in full context) answered 100 single-topic, cross-topic, and unanswerable questions, scored by an LLM judge for correctness and groundedness. At a matched 15{,}000-token material budget, over three runs, wiki navigation scored higher on cross-topic questions (9.84 vs.\ 9.46 out of 10; difference $+0.38$, 95\% CI [0.19, 0.60]), and RAG was slightly ahead on single-topic questions (9.91 vs.\ 9.70; CI on the difference [$-0.59$, $+0.02$]). The two did not differ overall. In a single run at half the budget, the wiki again grounded more cross-topic answers (93\% vs.\ 73\%). With everything in context, the two representations scored within 0.2 points of each other. Every grounded condition beat the closed-book model. The results suggest that wiki navigation may help with questions that connect course topics when context is limited. They describe the tested pipelines and do not isolate compilation as the cause.
+
+\keywords{Retrieval-augmented generation \and LLM-compiled wiki \and Question answering \and AI tutoring \and Knowledge representation}
+\end{abstract}
+
+\section{Introduction}
+
+Large language models are rapidly being adopted as course-specific tutoring tools. Left ungrounded, a general-purpose model answers from parametric knowledge that may conflict with how a course defines, sequences, or scopes its content, so educational deployment calls for grounding in vetted course materials \cite{li2025retrieval,jain2025aligning}. Retrieval-augmented generation (RAG) is the standard mechanism \cite{lewis2020retrieval}. Wright et al.~\cite{wright2026multimodal} built a multimodal RAG system over authentic materials from a machine learning course and found that retrieval improved contextual grounding, but that fixed retrieval strategies were suboptimal: performance depended sharply on question specificity and on how the context window was composed.
+
+RAG makes its structural commitments at query time, retrieving similarity-ranked chunks and asking the generator to assemble them. An alternative is to make those commitments at \emph{ingest} time, compiling the corpus into a linked wiki of concept pages that cite their sources and that the model navigates when answering. This ``LLM-compiled wiki'' \cite{karpathy2026llmwiki} trades query-time chunk retrieval for curated synthesis, explicit concept links, and built-in provenance.
+
+The choice matters pedagogically. How a tutor is designed to interact shapes how students use it. Scaffolded, Socratic designs have been shown to shift students from vague help-seeking toward more deliberate use \cite{sunil2025socraticai}, and teacher presence in the design of a chatbot activity affects engagement \cite{li2025teacher}. Real conversations with tutors also depart from the scaffolding behavior that benchmarks assume \cite{neagu2026rethinking}. Generative AI should promote discernment and critical thinking rather than substitute for them \cite{wall2025generative}, and outcomes depend on how a tool is embedded in instruction rather than on model capability alone \cite{wang2025generative}. Instructors who build course-specific tutors report that a central difficulty is getting the tutor to reflect a course's own structure and sequencing, not just to answer isolated questions correctly \cite{ko2026toward}. A tutor that helps a student see how today's material builds on an earlier lecture needs access to that connective structure. A compiled wiki makes it explicit, whereas vector RAG reconstructs it, if at all, only through whatever is retrieved.
+
+We compare the two approaches on one full undergraduate course and ask three questions. \textbf{RQ1:} Does a pipeline built on an LLM-compiled wiki improve response quality over vector RAG, holding the generator, corpus, and question set constant? \textbf{RQ2:} How do differences vary between questions about one topic and questions that link several? \textbf{RQ3:} What are the trade-offs under a limited token budget?
+
+\section{Background}
+
+\textbf{Chatbots and learning.} Meta-analyses report moderate-to-large effects of AI chatbots on learning outcomes, moderated by instructional design \cite{wu2024chatbots,wu2026chatgpt}. A randomized trial found that AI-tutored students outperformed those in active-learning sessions on the same material \cite{kestin2025tutoring}, and a RAG-grounded course chatbot measurably improved learning in a materials science course \cite{thway2025harnessing}. Grounding is a means to protect these gains, since an ungrounded chatbot risks misalignment with the curriculum.
+
+\textbf{RAG and structured retrieval.} RAG can reduce hallucination and allows knowledge updates without retraining \cite{peng2024graph,neha2025retrieval,li2024enhancing}. Strong results have been reported in clinical \cite{ke2025retrieval} and public health \cite{xu2025megarag} question answering, but its benefit depends on retrieval relevance, task type, and evaluation design \cite{zhou2025indepth,brown2025systematic}. Graph-enhanced RAG adds explicit entity and relation structure \cite{zhu2025graphsurvey}, with mixed results. It improved multi-hop question answering \cite{zhu2025kg2rag}, sometimes at the cost of slightly worse single-hop performance \cite{linders2025knowledge}, and it underperformed na\"ive RAG on some lookup benchmarks while handling complex relational queries better \cite{aboulela2025exploring}. The recurring pattern, that structure helps composition and can hurt lookup, is the trade-off we examine in a classroom setting.
+
+\textbf{Compiled wikis.} Rather than extracting a graph over the original chunks, an LLM-compiled wiki rewrites the corpus into human-readable, linked pages. Cochran~\cite{cochran2026vector} preregistered a comparison with single-round vector RAG on a small research corpus (13 questions over 24 papers). The wiki was much better at connecting findings across papers, RAG met the registered test on single-fact groundedness, although that result depended on the judge, and the wiki used about 21 times more tokens per query. In an exploratory analysis, a RAG variant that decomposes the question before retrieving recovered most of the wiki's synthesis advantage at lower token cost. The author limits the conclusion to the tested systems, since representation, retrieval strategy, and test-time compute all differed at once. The same caution applies to our design.
+
+\textbf{RAG in education.} Retrieval for teaching should align with vetted materials and the local curriculum, not merely with generally correct information \cite{li2025retrieval,jain2025aligning}. In math tutoring, people preferred grounded responses unless grounding became so rigid that helpfulness suffered \cite{levonian2023retrieval}. On the structured side, a system combining an educational knowledge graph with agentic RAG reported high retrieval accuracy and improved learner satisfaction \cite{gao2025karag}, and hybrid RAG with in-context learning outperformed baselines for generating educational questions \cite{maity2024leveraging}. We know of no comparison of a compiled wiki with vector RAG on an authentic course corpus.
+
+\section{Study Design}
+
+\subsection{Corpus}
+
+The corpus is the machine learning course material used by Wright et al.~\cite{wright2026multimodal}, together with the course's companion online text.\footnote{URL and commit withheld for anonymous review.} It covers the whole course as taught, in 14 topics from Python basics and data preparation through regression, K-nearest neighbors, decision trees, evaluation metrics, clustering, principal component analysis, and ensembles to bias and fairness. The \emph{raw corpus} is every text-bearing source file for those topics: 81 documents, about 235k tokens, comprising lecture slides with speaker notes, notebooks, scripts, assignments, the syllabus, and readings. Images and data files are excluded. The \emph{compiled wiki} (about 71k tokens, 21 pages) is the same material synthesized by an LLM into one concept page per topic, with cross-links between related pages and citations to the raw sources, plus an index and other navigational pages. Both come from a single frozen snapshot.
+
+\subsection{Conditions}
+
+We evaluate five conditions (Table~\ref{tab:conditions}). The full-context pair (A-full vs.\ B-full) changes only the material. The matched-budget pair (A-ret vs.\ B-nav) changes both the material and how it is selected, so it compares two complete pipelines rather than representation alone.
+
+\begin{table}[t]
+\centering
+\caption{Evaluation conditions. A-ret vs.\ B-nav compares the two pipelines under a matched budget; A-full vs.\ B-full compares the two representations with no selection step; C0 is the closed-book floor.}
+\label{tab:conditions}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & Material & Context selection & Budget \\
+\midrule
+C0 & none & --- & question only \\
+A-ret & raw corpus & top-$k$ vector retrieval & $k{\times}1{,}500$ tokens \\
+A-full & raw corpus & everything & unbounded \\
+B-nav & wiki & agent reads pages from the index & matched to A-ret \\
+B-full & wiki & everything & unbounded \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{A-ret} replicates the text pipeline of Wright et al.~\cite{wright2026multimodal}: 1{,}500-token chunks with 100-token overlap, embedded with all-mpnet-base-v2 and indexed in Pinecone (203 chunks). Chunks never cross document boundaries. The question is embedded, and the $k$ chunks with the highest cosine similarity to it are passed verbatim to the generator. They may come from any files and topics, and nothing guarantees that every topic a cross-page question needs is represented. Navigational and meta files are not indexed, because they mention every topic by name but contain no answer content. This embedder reads at most 384 word-pieces, so each chunk is retrieved on the basis of its opening while the generator receives its full text. We kept the configuration for continuity and did not re-tune it for this corpus, which is a limitation of A-ret rather than of vector RAG in general; Section~\ref{sec:limits} reports a check.
+
+\textbf{B-nav} starts with the wiki index in context and has one tool, which returns the text of a wiki page. It may follow the index and the links in pages it reads. The index and every page read count against a budget equal to A-ret's ($k \times 1{,}500$ tokens), counted with the same tokenizer. A read that would exceed the budget is truncated. Once the budget or 12 model turns are used, the model must answer from what it has read. B-nav can therefore fail to find the page it needs, because it must choose which pages to read. \textbf{A-full} and \textbf{B-full} place the whole raw corpus or the whole wiki in context, which fits within the answerer's 1M-token window, so they have no selection step. They separate the effect of selecting material from differences in the material itself.
+
+\textbf{Budget.} Matching the budgets keeps context volume from explaining a difference between A-ret and B-nav. We fixed $k{=}10$ (15{,}000 tokens) before any results were available, so that B-nav could read the index (765 tokens) plus two or three concept pages (median about 3{,}900 tokens). We did not shorten or split pages to fit the budget, because that would tune the representation to the test. The budget is a ceiling and counts course material only, not instructions or tool messages. As a sensitivity analysis, both conditions were also run once at $k{=}5$ (7{,}500 tokens).
+
+The answerer (\texttt{claude-opus-5}, medium effort), question set, and judge are the same in every condition. C0 is told to answer from its own knowledge. The other conditions are told to answer only from the provided material, cite the source of each claim, and say so if the material does not contain the answer.
+
+\subsection{Questions}
+
+The set has 100 questions: 45 \emph{topic-page} questions answerable from one topic's material; 45 \emph{cross-page} questions requiring material from two (40) or three (5) topics; and 10 \emph{unanswerable} controls that are in scope but not answered by the material. Questions were generated from the raw files only, by a model from a different provider than the answerer (\texttt{gpt-5.5}), which never saw the wiki. The wiki therefore could not shape the questions, and a question can depend on detail the wiki omitted. Each question has a reference answer of at most 150 words and a \emph{gold source}, the raw files that answer relies on. Cross-page questions were kept only if their cited sources spanned all of their topics, and unanswerable candidates were discarded if any raw file answered them. Some controls name a topic that the material mentions without explaining. The course instructor reviewed every question and reference answer and edited them where needed.
+
+\subsection{Measures}
+
+\textbf{Correctness and groundedness.} An LLM judge from a different provider than the answerer (\texttt{gpt-5-mini}), with condition labels hidden, gave each answer a 1--10 correctness score and a binary groundedness flag: whether every substantive claim is stated in the course material. Its reference was the full wiki, the question's gold raw files, any raw file the response cites, the excerpts retrieved for A-ret, and the reference answer. A claim taken correctly from a slide or notebook is credited even when the wiki does not repeat it, provided the response cites that file or it is a gold source. Groundedness is judged against the course, not general knowledge, so a correct C0 answer drawn from general knowledge counts as ungrounded.
+
+\textbf{Refusals and fabrication.} We fixed the following rule before running any condition. Responses that decline to answer are classified as refusals and scored at the floor (1) in the summary score, which therefore never rewards refusing. A response that answers part of a question and says the rest is not covered counts as an answer. An ungrounded answer that tells the student it goes beyond the course material is \emph{flagged}. Only an ungrounded answer that does not say so counts as \emph{fabrication}, because the student cannot tell that it goes beyond the course. On an unanswerable control, a correct response says that the material does not cover the question; if it then offers only related course content, it is a grounded answer.
+
+\textbf{Context coverage.} We log whether every gold source was in the answerer's context. This file-level check is lenient for A-ret, since any chunk of a gold file counts. We therefore also measure claim-level context recall, in the manner of RAGAS \cite{ragas2023}: each reference answer is split once into atomic claims (620 claims over 90 questions), and the judge marks which are supported by the exact text the answerer saw.
+
+\textbf{Checks on the judge.} To test consistency, 57 first-run answers, stratified by condition, question class, and initial score, were each graded three more times. Weighted to the observed score distribution, 94\% stayed within one point and the within-answer standard deviation was 0.42, which implies a standard error of about 0.05 points on a paired difference over 45 questions averaged over three runs. The cross-page score difference reported below is several times larger than this. The groundedness flag was less stable, changing between repeats for 11\% of answers overall and 21\% of borderline ones, so small groundedness differences should be read with care. To test accuracy, the course instructor reviewed 184 responses with the judge's verdicts visible: 40 random high-scoring grounded answers, all 44 responses marked ungrounded or scored below 9 in the first primary run and the half-budget run, and all 100 closed-book responses. \textbf{[CONFIRM BEFORE SUBMISSION: the instructor agreed with the judge on XX of 184 verdicts.]}
+
+\textbf{Analysis.} Every condition was run three times at the primary budget. We average each metric over runs within a question and report 95\% bootstrap confidence intervals that resample questions ($B{=}20{,}000$), with paired differences between conditions. Repeated outputs for one question are never treated as additional questions. A two-stage bootstrap that also resamples runs gave slightly wider intervals and changed no conclusion except where noted. The half-budget analysis, claim-level recall, and instructor review use a single run.
+
+\textbf{Hypotheses.} \textbf{H1:} A-ret performs at least as well as B-nav on topic-page questions, at lower cost. \textbf{H2:} B-nav outperforms A-ret on cross-page questions. \textbf{H3:} the outcome is a set of trade-offs rather than a single winner.
+
+\section{Results}
+
+\subsection{Overall Results}
+
+\begin{table}[t]
+\centering
+\caption{All 100 questions at the primary budget, pooled over three runs. Score: mean correctness (1--10), refusals at the floor. Fabr.: unflagged ungrounded answers. Gold in ctx: every gold source in context (maximum 90\%, as 10 questions have none). Input tok.: mean input tokens on the final call, in the answerer's own tokenizer.}
+\label{tab:headline}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lccccr@{}}
+\toprule
+ & Score & Grounded & Fabr. & Gold in ctx & Input tok. \\
+\midrule
+C0 & 8.65 & 28\% & 62\% & --- & 131 \\
+A-ret & 9.69 & 94\% & 0\% & 76\% & 18{,}847 \\
+A-full & 9.93 & 99\% & 0\% & 90\% & 338{,}671 \\
+B-nav & 9.66 & 94\% & 0\% & 82\% & 13{,}834 \\
+B-full & 9.76 & 97\% & 0\% & 90\% & 96{,}031 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every grounded condition beat the closed-book floor by about one point in every run (Table~\ref{tab:headline}; A-ret $-$ C0: $+1.05$ [0.80, 1.32]; B-nav $-$ C0: $+1.01$ [0.72, 1.30]). Closed-book answers were usually correct by general standards, but 62\% made claims the course material does not support without saying so. Because general knowledge counts as ungrounded here, this is an upper bound on true fabrication. C0 also answered all ten unanswerable controls in every run as if the course covered them.
+
+We observed no fabrication when course material was in context: the few ungrounded answers (0--8 per condition per run) were all flagged. All four grounded conditions are close to the ceiling (9.66--9.93), so the comparisons below turn on fractions of a point. On the unanswerable controls, B-nav and B-full sometimes declined outright (13\% and 7\% of responses). That is the correct behavior, but the floor rule scores it at 1, which lowers their overall means.
+
+\subsection{Matched-Budget Comparison}
+\label{sec:matched}
+
+\begin{table}[t]
+\centering
+\caption{A-ret vs.\ B-nav by question class ($n{=}45$ each), with paired 95\% bootstrap CIs. Gold file in ctx (lenient): a chunk or page from every gold source was in context. All claims in ctx (strict): every reference-answer claim was supported by the text in context. Primary rows pool three runs, except $^\dagger$first run only. Sensitivity rows are a single run.}
+\label{tab:byclass}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+ & & A-ret & B-nav & B-nav $-$ A-ret \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Primary: $k{=}10$ / 15{,}000 tokens (three runs)}} \\
+Topic-page & Score & \textbf{9.91} & 9.70 & $-0.21$ [$-0.59$, $+0.02$] \\
+ & Grounded & \textbf{99\%} & 93\% & $-6$ [$-12$, $-1$] pts \\
+ & Gold file in ctx & 98\% & 96\% & $-1$ [$-8$, $+5$] pts \\
+ & All claims in ctx$^\dagger$ & \textbf{87\%} & 82\% & $-4$ [$-18$, $+9$] pts \\
+Cross-page & Score & 9.46 & \textbf{9.84} & $+0.38$ [$+0.19$, $+0.60$] \\
+ & Grounded & 89\% & \textbf{99\%} & $+10$ [$+2$, $+18$] pts \\
+ & Gold file in ctx & 71\% & \textbf{87\%} & $+16$ [$-1$, $+32$] pts \\
+ & All claims in ctx$^\dagger$ & 53\% & \textbf{87\%} & $+33$ [$+18$, $+49$] pts \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Sensitivity: $k{=}5$ / 7{,}500 tokens (single run)}} \\
+Topic-page & Score & \textbf{9.69} & 9.24 & $-0.44$ [$-1.11$, $+0.09$] \\
+ & Grounded & \textbf{91\%} & 84\% & $-7$ [$-20$, $+7$] pts \\
+ & All claims in ctx & 73\% & \textbf{80\%} & $+7$ [$-9$, $+24$] pts \\
+Cross-page & Score & 9.00 & \textbf{9.33} & $+0.33$ [$-0.09$, $+0.76$] \\
+ & Grounded & 73\% & \textbf{93\%} & $+20$ [$+4$, $+36$] pts \\
+ & All claims in ctx & 24\% & \textbf{67\%} & $+42$ [$+24$, $+60$] pts \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two pipelines trade places by question class (Table~\ref{tab:byclass}). On \textbf{cross-page} questions, B-nav scored 0.38 points higher, with a positive difference in each run ($+0.47$, $+0.36$, $+0.31$), and grounded more answers (99\% vs.\ 89\%). On \textbf{topic-page} questions, A-ret scored 0.21 points higher and was ahead in each run, although the interval reaches zero; its groundedness advantage excludes zero. Over all 100 questions the two are indistinguishable ($-0.03$ [$-0.29$, $+0.18$]).
+
+The cross-page gap is consistent with what reached the answerer. Every gold source was in context for 87\% of B-nav's cross-page questions, against 71\% for A-ret, and every reference claim for 87\% against 53\%. A plausible mechanism is that chunks ranked by similarity to the whole question tend to come from whichever topic dominates its wording, whereas a navigator reading an index of topics can open a page for each topic involved. B-nav did this with fewer material tokens on average than A-ret (9{,}515 vs.\ 11{,}873).
+
+\textbf{Budget sensitivity (single run).} The half-budget analysis was run once, so its intervals do not cover run-to-run variation and it carries less weight than the primary results. The direction of each score and groundedness difference matches the primary budget. The cross-page groundedness gap is larger than in the pooled primary results ($+20$ vs.\ $+10$ points), but the change is not itself distinguishable from zero ($+10$ points [$-6$, $+27$]), so we do not conclude that the gap widens as the budget shrinks. B-nav hit the cap on 66 of 100 questions, against 10--11 at the primary budget, so the smaller budget constrained navigation as well as retrieval.
+
+\subsection{Claim-Level Context Recall}
+\label{sec:claimrecall}
+
+\begin{table}[t]
+\centering
+\caption{Claim-level context recall ($n{=}45$ per class; single run per budget). Recall: mean share of reference-answer claims supported by the text the answerer saw. All: share of questions with every claim supported.}
+\label{tab:recall}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{Topic-page} & \multicolumn{2}{c}{Cross-page} \\
+ & & Recall & All & Recall & All \\
+\midrule
+Reference & Gold raw files & 99.3\% & 96\% & 98.7\% & 96\% \\
+ & Whole wiki & 94.1\% & 82\% & 99.6\% & 98\% \\
+\midrule
+$k{=}10$ & A-ret & \textbf{97.8\%} & \textbf{87\%} & 90.1\% & 53\% \\
+ & B-nav & 94.9\% & 82\% & \textbf{98.1\%} & \textbf{87\%} \\
+\midrule
+$k{=}5$ & A-ret & 91.7\% & 73\% & 77.2\% & 24\% \\
+ & B-nav & \textbf{92.0\%} & \textbf{80\%} & \textbf{91.4\%} & \textbf{67\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The file-level check overstates retrieval more than navigation. Of the 76 questions it counts as fully covered for A-ret at $k{=}10$, 19 (25\%) were missing at least one reference claim, against 11 of 83 (13\%) for B-nav. Retrieval often returned a chunk from the right file but the wrong section of it. On cross-page questions, mean claim recall was 8.0 points higher for B-nav at $k{=}10$ [4.2, 12.1] and 14.2 points higher in the single $k{=}5$ run [6.5, 21.7] (Table~\ref{tab:recall}).
+
+The reference contexts help locate the misses. The gold files support about 99\% of claims, so A-ret's cross-page shortfall reflects what was retrieved, not what the raw files contain. The whole wiki supports 99.6\% of cross-page claims but only 94.1\% of topic-page claims, and B-nav's topic-page recall (94.9\%) is about that level. This suggests that its topic-page shortfall is mostly detail the compiled pages omit rather than a navigation failure. In the clearest case, a question about how the GUIDE algorithm avoids split-selection bias, the relevant reading is in the raw corpus but the wiki never mentions GUIDE. Both wiki conditions said it was not covered, and both raw-material conditions answered it fully.
+
+\subsection{Full Context and Cost}
+\label{sec:longctx}
+
+With no selection step, the two representations are close: B-full $-$ A-full is $-0.17$ [$-0.40$, $-0.01$] overall and $-0.04$ [$-0.10$, $+0.02$] on cross-page questions. A-full scored 9.93 on cross-page questions, against A-ret's 9.46, which is consistent with the cross-page gap arising when material is selected rather than from the raw text itself. We detected no score cost from navigation: B-full $-$ B-nav is $+0.10$ [$-0.04$, $+0.27$], although B-nav read only about 13\% of the wiki: the index plus about two concept pages. Its final-call input averaged 13{,}834 tokens, against 96{,}031 for B-full and 338{,}671 for A-full. The full-context conditions rely on prompt caching; without it, A-full would send about 18 times as many tokens per question as A-ret.
+
+B-nav averaged 2.31 model calls per question, so its billed input (19{,}662 tokens) was about 4\% higher than A-ret's single call (18{,}847), with similar latency (24\,s vs.\ 28\,s). Compiling the wiki also has an up-front cost. Writing nine concept pages and updating four took about 6.25M input tokens (5.63M of them cache reads) and 98k output tokens, roughly \$6--8 at list prices. This is a lower bound, because logs for the remaining pages were not retained. Embedding the raw corpus used a local model.
+
+\textbf{Hypotheses.} H1 is supported on quality but only weakly on cost. H2 is supported: the pooled score and groundedness differences both exclude zero. H3 is supported: retrieval leads on single-topic questions, the wiki leads on cross-topic questions, and the two are tied overall.
+
+\section{Discussion}
+
+\textbf{Structure at ingest or retrieval at query (RQ1, RQ2).} Whether the wiki pipeline helps depends on the question. The cross-topic result matches the direction Cochran~\cite{cochran2026vector} reports for cross-paper synthesis and fits the structured-retrieval literature \cite{peng2024graph,aboulela2025exploring}. Two differences matter. That wiki agent used about 21 times more tokens per query than RAG, whereas ours worked under a matched material budget. And there, question decomposition recovered most of the wiki's advantage, which our single-query baseline does not test. Since raw and compiled material are indistinguishable on cross-page questions when everything is in context, our results suggest that the advantage arises from \emph{selection} rather than from compilation making the content better. Our design cannot say how much of that comes from page organization, multi-step navigation, or the single-query baseline.
+
+\textbf{Trade-offs for course tutors (RQ3).} Compilation has a cost on single-topic questions, because a detail the summary dropped cannot be recovered from the wiki. The two approaches therefore look complementary: a navigator could fall back to the raw files a page cites when the page does not cover a question. The largest contrast, however, is between having course material and not. Closed-book answers were fluent and mostly correct, but most included claims a student could not trace to the course. The shared instruction to cite sources and flag uncovered material may matter as much for groundedness as the representation does. For instructors, a compiled wiki is also readable and editable, so it can be checked and corrected before students depend on it, which keeps the instructor in control of what the tutor draws on.
+
+\subsection{Limitations}
+\label{sec:limits}
+
+\textbf{Retriever check.} A-ret's embedder reads only the first 384 word-pieces of each chunk. Embedding the full chunks did not measurably change cross-page claim recall ($-0.7$ points, 95\% CI [$-5.7$, $+4.5$]; judged with \texttt{gpt-5.4-mini}, as \texttt{gpt-5-mini} had been retired). An initial test that reduced the chunk size to 380 tokens, so that each chunk is embedded in full, at the same 15{,}000-token budget showed promise for improving RAG retrieval, but further testing is needed.
+
+\textbf{Scope.} The study covers one course, text only, with LLM-generated questions rather than questions asked by students, and it measures answer quality, not learning. Scores are near the ceiling, three runs give only a coarse estimate of run-to-run variance, and the judge's accuracy was checked by one reviewer who saw its verdicts. The floor rule also penalizes outright declines on unanswerable controls, where declining is correct. Finally, A-ret is a single-query lookup, chosen to represent a common framework and provide a clear baseline.
+
+\textbf{Ethical considerations.} The study used course materials and generated questions, with no student data or participants. The corpus is one English-language university course, so the results may not carry over to other languages, levels, or disciplines, or to students who phrase questions differently from our generated set. Compilation also decides what is kept, and an omission can silently narrow what students are told about a topic. Instructors should review compiled pages before use, and tutors should say when the material does not cover a question.
+
+\section{Conclusion}
+
+We compared wiki navigation with single-query vector retrieval for question answering over one machine learning course. At a matched 15{,}000-token budget, wiki navigation scored higher and grounded more answers on cross-topic questions, vector retrieval did slightly better on single-topic questions, and the two did not differ overall. These results describe the tested systems; they do not establish that wiki compilation alone outperforms vector RAG. They suggest that wiki navigation may be useful when the course material available to the model is capped, especially for questions that span topics. Future work should compare against smaller-chunk, query-decomposed, and hybrid retrieval, use questions from students in additional courses, test how each approach handles revised materials, and measure effects on learning in the classroom.
+
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\end{document}

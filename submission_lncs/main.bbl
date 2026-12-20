@@ -1,0 +1,190 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{aboulela2025exploring}
+AboulEla, S., Zabihitari, P., Ibrahim, N., Afshar, M., Kashef, R.: Exploring
+  {RAG} solutions to reduce hallucinations in {LLMs}. In: 2025 IEEE
+  International Systems Conference (SysCon). pp.~1--8 (2025).
+  \doi{10.1109/syscon64521.2025.11014810}
+
+\bibitem{brown2025systematic}
+Brown, A., Roman, M., Devereux, B.: A systematic literature review of
+  retrieval-augmented generation: Techniques, metrics, and challenges. arXiv
+  preprint arXiv:2508.06401  (2025). \doi{10.48550/arxiv.2508.06401}
+
+\bibitem{cochran2026vector}
+Cochran, T.O.: Single-round vector {RAG} vs an {LLM}-compiled wiki: A
+  preregistered comparison on a small multi-domain research corpus. arXiv
+  preprint arXiv:2605.18490v3  (2026). \doi{10.48550/arxiv.2605.18490}
+
+\bibitem{ragas2023}
+Es, S., James, J., Espinosa-Anke, L., Schockaert, S.: {RAGAS}: Automated
+  evaluation of retrieval augmented generation. arXiv preprint arXiv:2309.15217
+   (2023). \doi{10.48550/arxiv.2309.15217}
+
+\bibitem{gao2025karag}
+Gao, F., Xu, S., Hao, W., Lu, T.: {KA-RAG}: Integrating knowledge graphs and
+  agentic retrieval-augmented generation for an intelligent educational
+  question-answering model. Applied Sciences  \textbf{15}(23),  12547 (2025).
+  \doi{10.3390/app152312547}
+
+\bibitem{jain2025aligning}
+Jain, A., Cui, L., Chen, S.: Aligning {LLMs} for the classroom with
+  knowledge-based retrieval: A comparative {RAG} study. In: 2025 IEEE
+  International Conference on Teaching, Assessment, and Learning for
+  Engineering (TALE). pp.~1--8 (2025). \doi{10.1109/tale66047.2025.11346682}
+
+\bibitem{karpathy2026llmwiki}
+Karpathy, A.: {LLM Wiki}. GitHub Gist (Apr 2026),
+  \url{https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f},
+  created 4 April 2026. Accessed 1 December 2026
+
+\bibitem{ke2025retrieval}
+Ke, Y.H., Jin, L., Elangovan, K., Abdullah, H.R., Liu, N., Sia, A.T.H., Soh,
+  C.R., Tung, J.Y.M., Ong, J.C.L., Kuo, C.F., Wu, S.C., Kovacheva, V.P., Ting,
+  D.S.W.: Retrieval augmented generation for 10 large language models and its
+  generalizability in assessing medical fitness. npj Digital Medicine
+  \textbf{8}, ~187 (2025). \doi{10.1038/s41746-025-01519-z}
+
+\bibitem{kestin2025tutoring}
+Kestin, G., Miller, K., Klales, A., Milbourne, T., Ponti, G.: {AI} tutoring
+  outperforms in-class active learning: An {RCT} introducing a novel
+  research-based design in an authentic educational setting. Scientific Reports
+   \textbf{15},  17458 (2025). \doi{10.1038/s41598-025-97652-6}
+
+\bibitem{ko2026toward}
+Ko, E.G., Lee, H.H., Singh, A., Boddy, L., Ford, K., Huff, E.W.: Toward
+  scalable and responsible integration of course-specific {AI} tutors:
+  Instructor experiences with a campus-wide platform. In: Proceedings of the
+  2026 CHI Conference on Human Factors in Computing Systems. pp. 1--17 (2026).
+  \doi{10.1145/3772318.3791298}
+
+\bibitem{levonian2023retrieval}
+Levonian, Z., Li, C., Zhu, W., Gade, A., Henkel, O., Postle, M.E., Xing, W.:
+  Retrieval-augmented generation to improve math question-answering: Trade-offs
+  between groundedness and human preference. arXiv preprint arXiv:2310.03184
+  (2023). \doi{10.48550/arxiv.2310.03184}
+
+\bibitem{lewis2020retrieval}
+Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N.,
+  K{\"u}ttler, H., Lewis, M., Yih, W.t., Rockt{\"a}schel, T., Riedel, S.,
+  Kiela, D.: Retrieval-augmented generation for knowledge-intensive {NLP}
+  tasks. Advances in Neural Information Processing Systems  \textbf{33},
+  9459--9474 (2020)
+
+\bibitem{li2024enhancing}
+Li, J., Yuan, Y., Zhang, Z.: Enhancing {LLM} factual accuracy with {RAG} to
+  counter hallucinations: A case study on domain-specific queries in private
+  knowledge-bases. arXiv preprint arXiv:2403.10446  (2024).
+  \doi{10.48550/arxiv.2403.10446}
+
+\bibitem{li2025teacher}
+Li, Y., Wu, Y., Chiu, T.K.F.: How teacher presence affects student engagement
+  with a generative artificial intelligence chatbot in learning designed with
+  first principles of instruction. Journal of Research on Technology in
+  Education  \textbf{58}(5),  1097--1113 (2025).
+  \doi{10.1080/15391523.2025.2493942}
+
+\bibitem{li2025retrieval}
+Li, Z., Wang, Z., Wang, W., Hung, K., Xie, H., Wang, F.L.: Retrieval-augmented
+  generation for educational application: A systematic survey. Computers and
+  Education: Artificial Intelligence  \textbf{8},  100417 (2025).
+  \doi{10.1016/j.caeai.2025.100417}
+
+\bibitem{linders2025knowledge}
+Linders, J., Tomczak, J.M.: Knowledge graph-extended retrieval augmented
+  generation for question answering. Applied Intelligence  \textbf{55}, ~1102
+  (2025). \doi{10.1007/s10489-025-06885-5}
+
+\bibitem{maity2024leveraging}
+Maity, S., Deroy, A., Sarkar, S.: Leveraging in-context learning and
+  retrieval-augmented generation for automatic question generation in
+  educational domains. In: Proceedings of the 16th Annual Meeting of the Forum
+  for Information Retrieval Evaluation. pp. 40--47 (2024).
+  \doi{10.1145/3734947.3734949}
+
+\bibitem{neagu2026rethinking}
+Neagu, A., Wong, J.T.H., Messer, M., Nelson, R., Johnson, P.B.: Rethinking
+  scaffolding in {LLM} tutors: The interactional mismatch between benchmarks
+  and real-world deployments. arXiv preprint arXiv:2606.15766  (2026).
+  \doi{10.48550/arxiv.2606.15766}
+
+\bibitem{neha2025retrieval}
+Neha, F., Bhati, D., Shukla, D.K.: Retrieval-augmented generation ({RAG}) in
+  healthcare: A comprehensive review. AI  \textbf{6}(9), ~226 (2025).
+  \doi{10.3390/ai6090226}
+
+\bibitem{peng2024graph}
+Peng, B., Zhu, Y., Liu, Y., Bo, X., Shi, H., Hong, C., Zhang, Y., Tang, S.:
+  Graph retrieval-augmented generation: A survey. ACM Transactions on
+  Information Systems  \textbf{44}(2),  1--52 (2026). \doi{10.1145/3777378}
+
+\bibitem{sunil2025socraticai}
+Sunil, K., Thakkar, A.: {SocraticAI}: Transforming {LLMs} into guided {CS}
+  tutors through scaffolded interaction. arXiv preprint arXiv:2512.03501
+  (2025). \doi{10.48550/arxiv.2512.03501}
+
+\bibitem{thway2025harnessing}
+Thway, M., Recatala-Gomez, J., Lim, F.S., Hippalgaonkar, K., Ng, L.W.T.:
+  Harnessing {GenAI} for higher education: A study of a retrieval augmented
+  generation chatbot's impact on learning. Journal of Chemical Education
+  \textbf{102}(9),  3849--3857 (2025). \doi{10.1021/acs.jchemed.5c00113}
+
+\bibitem{wall2025generative}
+Wall, V., Bedford, A., Redmond, P.: Generative artificial intelligence in
+  education: Initial principles developed from practitioner reflexive research.
+  The Journal of Educational Research  \textbf{118}(6),  610--621 (2025).
+  \doi{10.1080/00220671.2025.2510398}
+
+\bibitem{wang2025generative}
+Wang, X., Zainuddin, Z., Leng, C.H.: Generative artificial intelligence in
+  pedagogical practices: A systematic review of empirical studies (2022--2024).
+  Cogent Education  \textbf{12}(1),  2485499 (2025).
+  \doi{10.1080/2331186x.2025.2485499}
+
+\bibitem{wright2026multimodal}
+Wright, B., Guruvayur, V., Napolitano, L., Ozar, D., Rivera, A., Sai, A.,
+  Tafesse, B.: Using digital textbook and classroom data to explore multimodal
+  (audio, visual, \& textual) {LLM} retrieval techniques. In: Proceedings of
+  the Sixth Workshop on Intelligent Textbooks (iTextbooks'25). CEUR Workshop
+  Proceedings, vol.~4010, pp. 59--70. Palermo, Italy (2025),
+  \url{https://ceur-ws.org/Vol-4010/itb25_s2s3.pdf}
+
+\bibitem{wu2024chatbots}
+Wu, R., Yu, Z.: Do {AI} chatbots improve students' learning outcomes?
+  {E}vidence from a meta-analysis. British Journal of Educational Technology
+  \textbf{55}(1),  10--33 (2024). \doi{10.1111/bjet.13334}
+
+\bibitem{wu2026chatgpt}
+Wu, X., Zhu, P., Zhang, J., Yin, M., Wang, Y.: {ChatGPT}'s impact on student
+  learning outcomes: A meta-analysis of 35 experimental studies. Humanities and
+  Social Sciences Communications  \textbf{13}(1), ~684 (2026).
+  \doi{10.1057/s41599-026-07019-z}
+
+\bibitem{xu2025megarag}
+Xu, S., Yan, Z., Dai, C., Wu, F.: {MEGA-RAG}: A retrieval-augmented generation
+  framework with multi-evidence guided answer refinement for mitigating
+  hallucinations of {LLMs} in public health. Frontiers in Public Health
+  \textbf{13},  1635381 (2025). \doi{10.3389/fpubh.2025.1635381}
+
+\bibitem{zhou2025indepth}
+Zhou, Y., Su, Y., Sun, Y., Wang, S., Wang, T., He, R., Zhang, Y., Liang, S.,
+  Liu, X., Ma, Y., Fang, Y.: In-depth analysis of graph-based {RAG} in a
+  unified framework. arXiv preprint arXiv:2503.04338  (2025).
+  \doi{10.48550/arxiv.2503.04338}
+
+\bibitem{zhu2025kg2rag}
+Zhu, X., Xie, Y., Liu, Y., Li, Y., Hu, W.: Knowledge graph-guided retrieval
+  augmented generation. In: Proceedings of the 2025 Conference of the Nations
+  of the Americas Chapter of the Association for Computational Linguistics. pp.
+  8912--8924 (2025). \doi{10.18653/v1/2025.naacl-long.449}
+
+\bibitem{zhu2025graphsurvey}
+Zhu, Z., Huang, T., Wang, K., Ye, J., Chen, X., Luo, S.: Graph-based approaches
+  and functionalities in retrieval-augmented generation: A comprehensive
+  survey. ACM Computing Surveys  \textbf{58}(10),  1--38 (2026).
+  \doi{10.1145/3795880}
+
+\end{thebibliography}
